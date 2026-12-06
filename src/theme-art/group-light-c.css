@@ -1,0 +1,497 @@
+/*
+ * Themes 36, 37, 38, 42, 43, 44, 45, each matched to its numbered mockup.
+ * Terrace arches, Polaroid film strip and Rooftops cats are crops of the
+ * mockups' own art; the rest is drawn in CSS.
+ */
+
+/* ===== #36 Terrace: sunset hills and an aqueduct (mockup art), rounded name ===== */
+[data-theme='terrace'] {
+  --b-h: 280px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 240px;
+  --pt-margin: 0;
+  --pt-align: center;
+  --pt-ring: 0 0 0 5px #3c2116;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: clamp(54px, 5vw, 72px);
+  --title-color: #3c2116;
+  --tag-size: 17px;
+  --tag-track: 0.16em;
+  --call-size: 150px;
+  --call-font: var(--f-round);
+  --call-fs: 28px;
+  --call-outline: none;
+  --call-shadow: inset 0 0 0 4px #4a2819, inset 0 0 0 6px #f4dcc2;
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 30px;
+  --tab-bg: #c4673f;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 0 999px 999px 0;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --comp-border: 2px solid #c4673f;
+  --card-bg: #f7e6d3;
+  --card-margin: 0 0 0 0;
+}
+[data-theme='terrace'] .chat-banner {
+  background:
+    url('./terrace/arches.webp') right 190px bottom 0 / auto 72% no-repeat,
+    radial-gradient(circle at 74% 6%, #e7a77e 0 110px, transparent 111px),
+    radial-gradient(ellipse 70% 40% at 30% 110%, #a8573a 0 99%, transparent 100%),
+    linear-gradient(#f2c9a4, #e9b38d);
+}
+[data-theme='terrace'] .banner-presence {
+  display: inline-flex;
+  padding: 2px 12px;
+  border: 1.5px solid #3c2116;
+  border-radius: 999px;
+  background: #f7e6d3;
+  color: #3c2116;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+[data-theme='terrace'] .banner-presence .presence-dot { background: #c4673f; }
+[data-theme='terrace'] .banner-tools button {
+  background: rgba(247, 230, 211, 0.75);
+  color: #3c2116;
+  border-color: rgba(60, 33, 22, 0.35);
+}
+[data-theme='terrace'] .banner-call { background: #4a2819; color: #f4dcc2; }
+[data-theme='terrace'] .msg-row:nth-child(even) { background: rgba(196, 103, 63, 0.07); }
+
+/* ===== #37 Chapter: a "Chapter 02" heading with flat hills, a portrait card ===== */
+[data-theme='chapter'] {
+  --side-w: 290px;
+  --pt-size: 200px;
+  --pt-ring: 0 0 0 5px #3a2116;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: 36px;
+  --title-color: #3a2116;
+  --tag-size: 13px;
+  --call-size: 112px;
+  --call-font: var(--f-round);
+  --call-fs: 20px;
+  --call-outline: none;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 26px;
+  --tab-bg: #f6e4cf;
+  --tab-ink: #3a2116;
+  --tab-radius: 14px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --comp-border: 2px solid rgba(58, 33, 22, 0.25);
+  --col-bg: #f6e4cf;
+}
+[data-theme='chapter'] .chat-banner {
+  background:
+    radial-gradient(ellipse 80% 22% at 50% 100%, #c4673f 0 99%, transparent 100%),
+    #f1d9bf;
+  border-radius: 0 0 160px 0 / 0 0 60px 0;
+}
+[data-theme='chapter'] .banner-presence { color: #3a2116; }
+[data-theme='chapter'] .banner-presence .presence-dot { background: #c4673f; }
+[data-theme='chapter'] .banner-tools button {
+  background: #e4bf9d;
+  color: #3a2116;
+  border-color: transparent;
+}
+[data-theme='chapter'] .banner-call { background: #c4673f; color: #fbe9d6; }
+[data-theme='chapter'] .muse-chat-col::before {
+  content: '02';
+  grid-column: 2;
+  grid-row: 1;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 12px 30px;
+  background:
+    radial-gradient(circle at 88% 30%, #f8ead9 0 34px, transparent 35px),
+    radial-gradient(ellipse 22% 60% at 98% 100%, #4a2819 0 99%, transparent 100%),
+    radial-gradient(ellipse 30% 70% at 80% 110%, #8a4529 0 99%, transparent 100%),
+    radial-gradient(ellipse 30% 80% at 60% 120%, #c4673f 0 99%, transparent 100%),
+    radial-gradient(ellipse 34% 90% at 72% 115%, #e2a77d 0 99%, transparent 100%),
+    #f6e4cf;
+  border-bottom: 1.5px solid rgba(58, 33, 22, 0.15);
+  font-family: 'Fredoka Variable', sans-serif;
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1;
+  color: #c4673f;
+}
+[data-theme='chapter'] .muse-chat-col::after {
+  content: 'CHAPTER';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 26px 0 0 32px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #3a2116;
+  pointer-events: none;
+}
+[data-theme='chapter'] .msg-row:nth-child(even) { background: rgba(196, 103, 63, 0.07); }
+
+/* ===== #38 Polaroid: a dark banner with a taped polaroid and a film strip (mockup art) ===== */
+[data-theme='polaroid'] {
+  --b-h: 270px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 210px;
+  --pt-margin: 0;
+  --pt-align: center;
+  --pt-radius: 2px;
+  --pt-pad: 12px 12px 46px;
+  --pt-bg: #f6e9da;
+  --pt-ring: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 600;
+  --title-size: clamp(56px, 5.4vw, 80px);
+  --title-color: #f6e2cb;
+  --tag-font: var(--f-round);
+  --tag-style: italic;
+  --tag-size: 18px;
+  --call-size: 128px;
+  --call-font: var(--f-round);
+  --call-fs: 22px;
+  --call-outline: none;
+  --call-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 28px;
+  --brand-align: center;
+  --brand-text-align: center;
+  --tab-bg: #c4673f;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 999px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+}
+[data-theme='polaroid'] .banner-portrait {
+  height: calc(var(--pt-size) + 34px);
+  transform: rotate(-4deg);
+}
+[data-theme='polaroid'] .banner-portrait::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 80px;
+  height: 22px;
+  margin-left: -40px;
+  background: rgba(214, 178, 128, 0.75);
+  transform: rotate(3deg);
+}
+[data-theme='polaroid'] .banner-disc { border-radius: 2px; }
+[data-theme='polaroid'] .chat-banner {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  background:
+    url('./polaroid/film.webp') right 170px bottom 8px / auto 112px no-repeat,
+    radial-gradient(circle at 76% 10%, #c4673f 0 120px, transparent 121px),
+    #3f2318;
+}
+[data-theme='polaroid'] .banner-title { align-self: start; padding-top: 18px; }
+[data-theme='polaroid'] .banner-presence { color: #f6e2cb; }
+[data-theme='polaroid'] .banner-tools button {
+  background: transparent;
+  color: #f6e2cb;
+  border-color: rgba(246, 226, 203, 0.4);
+}
+[data-theme='polaroid'] .banner-call { background: #f6e2cb; color: #3f2318; }
+
+/* ===== #42 Swell: rounded name in a dark header, a big cat panel on the right ===== */
+[data-theme='swell'] {
+  --side-w: 340px;
+  --side-justify: flex-end;
+  --pt-margin: 0;
+  --side-pad: 30px 22px 30px;
+  --pt-size: 270px;
+  --pt-ring: none;
+  --pt-disc: #c4673f;
+  --title-size: 40px;
+  --call-size: 140px;
+  --call-font: var(--f-round);
+  --call-fs: 26px;
+  --call-outline: none;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 28px;
+  --brand-align: center;
+  --brand-text-align: center;
+  --tab-bg: #c4673f;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 18px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --col-bg: #5d2f1f;
+  --card-bg: #f7e4d2;
+  --card-margin: 0 0 0 0;
+  --card-radius-top: 0 60px 0 0;
+}
+[data-theme='swell'] .chat-banner {
+  background:
+    radial-gradient(circle at 50% 40%, #c4673f 0 190px, transparent 191px),
+    radial-gradient(ellipse 120% 40% at 50% 100%, #8a4529 0 99%, transparent 100%),
+    #5d2f1f;
+}
+[data-theme='swell'] .banner-title { display: none; }
+[data-theme='swell'] .banner-call { background: #f6e2cb; color: #462619; }
+[data-theme='swell'] .muse-chat-col::before {
+  content: 'Balsada';
+  grid-column: 1;
+  grid-row: 1;
+  height: 130px;
+  padding: 10px 0 0 40px;
+  background:
+    radial-gradient(circle at 88% 50%, #e9a77c 0 20px, transparent 21px),
+    #5d2f1f;
+  font-family: 'Fredoka Variable', sans-serif;
+  font-size: 76px;
+  font-weight: 700;
+  color: #f6e2cb;
+}
+[data-theme='swell'] .muse-chat-col::after {
+  content: '\2726  LOCAL AI COMPANION CHAT  \2726';
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 14px 44px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #f6e2cb;
+  pointer-events: none;
+}
+
+/* ===== #43 Rooftops: dark header with cat silhouettes (mockup art), portrait card ===== */
+[data-theme='rooftops'] {
+  --side-w: 290px;
+  --pt-size: 210px;
+  --pt-ring: 0 0 0 5px #3a2116;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: 40px;
+  --title-color: #3a2116;
+  --tag-size: 14px;
+  --call-size: 124px;
+  --call-font: var(--f-round);
+  --call-fs: 22px;
+  --call-outline: 2px solid rgba(196, 103, 63, 0.4);
+  --call-outline-off: 10px;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 26px;
+  --tab-bg: #c4673f;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 14px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --comp-border: 2px solid #c4673f;
+  --col-bg: #f7e6d3;
+}
+[data-theme='rooftops'] .chat-banner {
+  margin: 12px 0 12px 12px;
+  border-radius: 28px;
+  background: #f1d9bf;
+}
+[data-theme='rooftops'] .banner-presence {
+  display: inline-flex;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #e4bf9d;
+  color: #3a2116;
+}
+[data-theme='rooftops'] .banner-tools button {
+  background: transparent;
+  color: #3a2116;
+  border-color: rgba(58, 33, 22, 0.3);
+}
+[data-theme='rooftops'] .banner-call { background: #c4673f; color: #fbe9d6; }
+[data-theme='rooftops'] .muse-chat-col::before {
+  content: 'Balsada';
+  grid-column: 2;
+  grid-row: 1;
+  height: 124px;
+  padding: 8px 0 0 40px;
+  border-radius: 0 0 0 30px;
+  background:
+    url('./rooftops/cats.webp') right bottom / auto 100% no-repeat,
+    #5a2f1f;
+  font-family: 'Fredoka Variable', sans-serif;
+  font-size: 66px;
+  font-weight: 700;
+  color: #f6e2cb;
+}
+[data-theme='rooftops'] .muse-chat-col::after {
+  content: 'Your Local AI Companion';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 16px 44px;
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f6e2cb;
+  pointer-events: none;
+}
+
+/* ===== #44 Morning: sun and cloud bands, a dark pill tagline, a cream sheet ===== */
+[data-theme='morning'] {
+  --b-h: 280px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 250px;
+  --pt-margin: 0 0 -30px;
+  --pt-ring: 0 0 0 5px #4a2819;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: clamp(56px, 5.4vw, 78px);
+  --title-color: #3a1e12;
+  --tag-size: 14px;
+  --tag-track: 0.26em;
+  --tag-case: uppercase;
+  --call-size: 128px;
+  --call-font: var(--f-round);
+  --call-fs: 22px;
+  --call-outline: none;
+  --call-shadow: inset 0 0 0 5px #c4673f, inset 0 0 0 8px #f8e8d6, 0 6px 16px rgba(74, 40, 25, 0.25);
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 28px;
+  --tab-bg: #f4d5b8;
+  --tab-ink: #3a1e12;
+  --tab-radius: 22px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --card-bg: #f8eadb;
+  --card-margin: -30px 0 0;
+  --card-radius-top: 40px 40px 0 0;
+}
+[data-theme='morning'] .chat-banner {
+  background:
+    radial-gradient(circle at 64% 44%, #f8e1c6 0 80px, transparent 81px),
+    radial-gradient(ellipse 40% 26% at 20% 100%, #c4673f 0 99%, transparent 100%),
+    radial-gradient(ellipse 40% 30% at 78% 104%, #8a4529 0 99%, transparent 100%),
+    radial-gradient(ellipse 50% 34% at 50% 110%, #d98d63 0 99%, transparent 100%),
+    linear-gradient(#e7a982, #d9895f);
+}
+[data-theme='morning'] .banner-name::after { content: ' \2726'; font-size: 0.42em; color: #c4673f; vertical-align: top; }
+[data-theme='morning'] .banner-presence {
+  display: inline-flex;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: #3a1e12;
+  color: #f8e8d6;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+[data-theme='morning'] .banner-presence .presence-dot { background: #f8e8d6; }
+[data-theme='morning'] .banner-tools button {
+  background: rgba(248, 232, 214, 0.75);
+  color: #3a1e12;
+  border-color: rgba(58, 30, 18, 0.3);
+}
+[data-theme='morning'] .banner-call { background: #f8e8d6; color: #c4673f; }
+[data-theme='morning'] .muse-stream,
+[data-theme='morning'] .muse-composer-wrap { position: relative; z-index: 4; }
+
+/* ===== #45 Clay: a dark header with clouds and stacked caps, a soft portrait card ===== */
+[data-theme='clay'] {
+  --side-w: 300px;
+  --pt-size: 220px;
+  --pt-ring: 0 0 0 5px #3a2116, 0 0 0 16px #f6e6d4;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: 44px;
+  --title-color: #3a2116;
+  --tag-size: 15px;
+  --call-size: 132px;
+  --call-font: var(--f-round);
+  --call-fs: 24px;
+  --call-outline: none;
+  --call-shadow: 0 0 0 14px rgba(196, 103, 63, 0.14), 0 0 0 28px rgba(196, 103, 63, 0.08);
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 30px;
+  --tab-bg: #c4673f;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 999px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --author-size: 14px;
+  --msg-size: 14.5px;
+  --col-bg: #f8ebdc;
+}
+[data-theme='clay'] .chat-banner {
+  border-radius: 0 0 140px 140px / 0 0 40px 40px;
+  background:
+    radial-gradient(ellipse 70% 14% at 50% 100%, #e8c9a6 0 99%, transparent 100%),
+    linear-gradient(#f7e5d0, #f1d6b8);
+}
+[data-theme='clay'] .banner-presence {
+  display: inline-flex;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #ecd2b4;
+  color: #c4673f;
+  font-weight: 600;
+}
+[data-theme='clay'] .banner-tools button {
+  background: transparent;
+  color: #3a2116;
+  border-color: rgba(58, 33, 22, 0.25);
+}
+[data-theme='clay'] .banner-call { margin-top: auto; margin-bottom: 30px; background: #c4673f; color: #fbe9d6; }
+[data-theme='clay'] .muse-chat-col::before {
+  content: 'BALSADA\A Your Local AI Companion';
+  grid-column: 2;
+  grid-row: 1;
+  height: 112px;
+  padding: 16px 0 0 26px;
+  white-space: pre;
+  border-radius: 0 0 0 24px;
+  background:
+    radial-gradient(ellipse 14% 40% at 80% 100%, #f8ebdc 0 99%, transparent 100%),
+    radial-gradient(ellipse 10% 30% at 90% 100%, #f8ebdc 0 99%, transparent 100%),
+    radial-gradient(ellipse 18% 46% at 70% 104%, #e8c9a6 0 99%, transparent 100%),
+    #5a2f1f;
+  font-family: 'Fredoka Variable', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f6e2cb;
+}
+[data-theme='clay'] .muse-chat-col::after {
+  content: 'CHAT  \00B7  CALL  \00B7  LOCAL';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 12px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #f6e2cb;
+  pointer-events: none;
+}
+[data-theme='clay'] .msg-row { border-bottom: 1px solid rgba(58, 33, 22, 0.1); }

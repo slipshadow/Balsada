@@ -1,0 +1,22 @@
+Balsada
+Copyright 2026 The Balsada authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Balsada downloads and uses the following third-party software and model weights.
+They are not included in this repository and keep their own licenses:
+
+- Muse Glimmer 30B, by Meta. Apache License 2.0.
+  Balsada's IQ2_XXS quantization (Muse-Glimmer-30B-IQ2_XXS.gguf) and its persona
+  add-ons (LoRAs for Maya, Octovia and Madelynn) are modified works derived from it.
+  Changes: importance-matrix IQ2_XXS quantization; persona fine-tuning as LoRA adapters.
+- llama.cpp, by the ggml authors. MIT License.
+- Kokoro TTS v1.0, Apache License 2.0, run with sherpa-onnx (k2-fsa), Apache License 2.0.
+
+Balsada is an independent project and is not affiliated with or endorsed by Meta.
+"Muse" and "Muse Glimmer" are names used by Meta and appear here only to identify
+the model Balsada is built on.
+
+Hermes Agent skills and plugins (third_party/hermes-agent/)
+  Copyright (c) 2025 Nous Research and the listed skill authors. MIT License, with some folders
+  under Apache-2.0; see third_party/hermes-agent/README.md and each folder's LICENSE file.

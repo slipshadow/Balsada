@@ -1,0 +1,843 @@
+/*
+ * Themes 4, 6, 7, 9, 12, 20, 21, each matched to its numbered mockup.
+ * Textures (Sunrise leaves, Scrapbook torn paper and rings) are crops of the
+ * mockups' own art; the rest is drawn in CSS.
+ */
+
+/* =====================================================================
+ * #4 Poster: stacked condensed caps, a terracotta dome behind the cat,
+ * a black CALL disc, ruled message rows, square corners everywhere.
+ * ===================================================================== */
+[data-theme='poster'] {
+  --b-h: 290px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 270px;
+  --pt-margin: 0 0 -30px;
+  --pt-bg: transparent;
+  --pt-disc: transparent;
+  --title-font: var(--f-cond);
+  --title-style: normal;
+  --title-weight: 400;
+  --title-size: clamp(44px, 4vw, 58px);
+  --title-track: 0;
+  --title-case: uppercase;
+  --title-lh: 0.9;
+  --title-color: #2a1a12;
+  --tag-font: var(--f-cond);
+  --tag-size: 19px;
+  --tag-track: 0.04em;
+  --tag-case: uppercase;
+  --chip-radius: 0;
+  --chip-font: var(--f-cond);
+  --call-size: 132px;
+  --call-font: var(--f-cond);
+  --call-fs: 40px;
+  --call-weight: 400;
+  --call-case: uppercase;
+  --call-outline: none;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-cond);
+  --brand-weight: 400;
+  --brand-size: 44px;
+  --brand-case: uppercase;
+  --tab-bg: #c0603c;
+  --tab-ink: #f6e6d2;
+  --tab-radius: 0;
+  --rail-font: var(--f-cond);
+  --rail-fs: 22px;
+  --rail-weight: 400;
+  --rail-case: uppercase;
+  --rail-track: 0.02em;
+  --author-font: var(--f-cond);
+  --author-size: 19px;
+  --author-case: uppercase;
+  --comp-radius: 4px;
+  --comp-border: 2px solid #2a1a12;
+}
+[data-theme='poster'] .chat-banner {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  column-gap: 26px;
+  padding: 0 34px 0 20px;
+  border-bottom: 2px solid #2a1a12;
+  background:
+    radial-gradient(circle at 64% 150%, #c0603c 0 330px, transparent 331px),
+    linear-gradient(90deg, transparent 0 calc(100% - 200px), #f6e6d2 calc(100% - 200px)),
+    #f6e6d2;
+}
+[data-theme='poster'] .banner-title {
+  order: -1;
+  width: 300px;
+}
+[data-theme='poster'] .banner-name {
+  white-space: normal;
+}
+[data-theme='poster'] .banner-name::after {
+  content: 'Your local AI companion';
+  display: block;
+  font-size: 0.82em;
+}
+[data-theme='poster'] .banner-presence {
+  color: #2a1a12;
+}
+[data-theme='poster'] .banner-presence .presence-dot {
+  background: #c0603c;
+}
+[data-theme='poster'] .banner-tools button {
+  background: transparent;
+  border: 1.5px solid #2a1a12;
+  color: #2a1a12;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-theme='poster'] .banner-portrait {
+  justify-self: center;
+}
+[data-theme='poster'] .banner-call {
+  background: #2a1a12;
+  color: #f6e6d2;
+}
+[data-theme='poster'] .banner-call::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: -40px;
+  bottom: -40px;
+  width: 2px;
+  background: #2a1a12;
+}
+[data-theme='poster'] .msg-row {
+  border-bottom: 1.5px solid rgba(42, 26, 18, 0.55);
+  padding-block: 9px;
+}
+[data-theme='poster'] .muse-composer-pill .composer-circle-btn {
+  background: #c0603c;
+  color: #f6e6d2;
+}
+
+/* =====================================================================
+ * #6 Diner: a cream portrait card with heavy caps, a terracotta CALL on a
+ * diagonal, a black header bar with racing stripes, bold caps messages.
+ * ===================================================================== */
+[data-theme='diner'] {
+  --side-w: 300px;
+  --side-justify: flex-start;
+  --pt-size: 220px;
+  --pt-ring: 0 0 0 5px #2a1a12;
+  --pt-disc: #c0603c;
+  --title-font: 'Segoe UI Black', 'Arial Black', sans-serif;
+  --title-style: normal;
+  --title-weight: 900;
+  --title-size: 42px;
+  --title-track: 0;
+  --title-case: uppercase;
+  --title-color: #2a1a12;
+  --tag-font: 'Segoe UI Black', sans-serif;
+  --tag-size: 13px;
+  --tag-case: uppercase;
+  --chip-radius: 3px;
+  --call-size: 132px;
+  --call-font: 'Segoe UI Black', sans-serif;
+  --call-fs: 28px;
+  --call-case: uppercase;
+  --call-outline: none;
+  --call-shadow: 0 0 0 5px #f6e6d2;
+  --brand: flex;
+  --brand-font: 'Segoe UI Black', sans-serif;
+  --brand-size: 30px;
+  --brand-case: uppercase;
+  --tab-bg: #c0603c;
+  --tab-ink: #f6e6d2;
+  --tab-radius: 10px;
+  --rail-font: 'Segoe UI Black', 'Segoe UI', sans-serif;
+  --rail-fs: 15px;
+  --rail-case: uppercase;
+  --author-font: 'Segoe UI Black', sans-serif;
+  --author-size: 15px;
+  --author-case: uppercase;
+  --msg-font: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+  --comp-radius: 3px;
+  --comp-border: 3px solid #2a1a12;
+  --col-bg: #f6e6d2;
+}
+[data-theme='diner'] .chat-banner {
+  border-right: 4px solid #2a1a12;
+  background:
+    linear-gradient(152deg, transparent 0 76%, #c0603c 76.2% 100%),
+    #f2dfc6;
+}
+[data-theme='diner'] .banner-name {
+  -webkit-text-stroke: 0.5px #2a1a12;
+}
+[data-theme='diner'] .banner-presence {
+  color: #2a1a12;
+  border-bottom: 2.5px solid #2a1a12;
+  padding-bottom: 3px;
+}
+[data-theme='diner'] .banner-tools button {
+  background: #2a1a12;
+  color: #f6e6d2;
+  border-color: #2a1a12;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+[data-theme='diner'] .banner-call {
+  margin-top: auto;
+  background: #c0603c;
+  color: #f6e6d2;
+}
+[data-theme='diner'] .muse-chat-col::before {
+  content: 'BALSADA';
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  height: 78px;
+  padding-left: 22px;
+  background:
+    repeating-linear-gradient(120deg, transparent 0 14px, #c0603c 14px 24px) right / 150px 100% no-repeat,
+    #2a1a12;
+  border-bottom: 4px solid #2a1a12;
+  font-family: 'Segoe UI Black', 'Arial Black', sans-serif;
+  font-size: 46px;
+  letter-spacing: 0.01em;
+  color: #f6e6d2;
+}
+[data-theme='diner'] .muse-stream {
+  padding-top: 18px;
+}
+
+/* =====================================================================
+ * #7 Vinyl: a dark record sleeve with a huge cream name, a vinyl disc and
+ * terracotta rings, a paper sheet with a slanted corner, typewriter text.
+ * ===================================================================== */
+[data-theme='vinyl'] {
+  --mono: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --b-h: 290px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 330px;
+  --pt-margin: 0 0 -90px;
+  --pt-bg: transparent;
+  --pt-disc: #c0603c;
+  --title-font: Impact, 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --title-style: normal;
+  --title-weight: 400;
+  --title-size: clamp(84px, 8.6vw, 124px);
+  --title-track: -0.01em;
+  --title-color: #f3e0c4;
+  --tag-font: var(--mono);
+  --tag-size: 15px;
+  --tag-track: 0.3em;
+  --tag-case: uppercase;
+  --chip-font: var(--mono);
+  --call-size: 128px;
+  --call-font: var(--mono);
+  --call-fs: 18px;
+  --call-weight: 700;
+  --call-case: uppercase;
+  --call-outline: none;
+  --call-shadow: inset 0 0 0 4px #2b1912, 0 6px 18px rgba(0, 0, 0, 0.3);
+  --call-align: end;
+  --call-margin: 0 0 -20px;
+  --brand: flex;
+  --brand-font: Impact, 'Bebas Neue', sans-serif;
+  --brand-weight: 400;
+  --brand-size: 34px;
+  --tab-bg: #c0603c;
+  --tab-ink: #f3e0c4;
+  --tab-radius: 999px;
+  --rail-font: var(--mono);
+  --rail-fs: 14px;
+  --rail-case: uppercase;
+  --rail-track: 0.06em;
+  --author-font: var(--f-cond);
+  --msg-font: var(--mono);
+  --msg-size: 14.5px;
+  --card-bg: #ecd9bd;
+  --card-margin: -40px 0 0 70px;
+  --card-margin-bottom: 0 0 0 70px;
+  --comp-bg: #ecd9bd;
+  --comp-border: 2px solid #2b1912;
+  --send-bg: #2b1912;
+  --send-ink: #f3e0c4;
+  --col-bg: #2b1912;
+}
+[data-theme='vinyl'] .chat-banner {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  column-gap: 0;
+  padding: 0 40px 0 34px;
+  background:
+    radial-gradient(circle at 93% 30%, #c96a45 0 22px, #1e130e 23px 30px, transparent 31px),
+    repeating-radial-gradient(circle at 93% 30%, #1d110c 0 3px, #2c1c15 3px 6px),
+    #2b1912;
+}
+[data-theme='vinyl'] .chat-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 93% 30%, transparent 0 190px, #2b1912 191px),
+    radial-gradient(circle at 60% 72%, #c0603c 0 210px, transparent 211px),
+    radial-gradient(circle at 76% 95%, #d9a47c 0 150px, transparent 151px);
+  pointer-events: none;
+}
+[data-theme='vinyl'] .chat-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 56%;
+  bottom: 0;
+  width: 44%;
+  height: 120px;
+  background:
+    radial-gradient(circle at 20% 100%, #e7c9a5 0 70px, transparent 71px),
+    radial-gradient(circle at 48% 100%, #c97d55 0 90px, transparent 91px),
+    radial-gradient(circle at 82% 100%, #e7c9a5 0 80px, transparent 81px);
+  pointer-events: none;
+}
+[data-theme='vinyl'] .chat-banner {
+  isolation: auto;
+  overflow: visible;
+}
+[data-theme='vinyl'] .chat-banner::before,
+[data-theme='vinyl'] .chat-banner::after {
+  z-index: 0;
+}
+[data-theme='vinyl'] .banner-title,
+[data-theme='vinyl'] .banner-portrait {
+  position: relative;
+  z-index: 1;
+}
+[data-theme='vinyl'] .banner-title {
+  order: -1;
+  align-self: center;
+  padding-bottom: 30px;
+}
+[data-theme='vinyl'] .banner-presence {
+  color: #f3e0c4;
+}
+[data-theme='vinyl'] .banner-presence::after {
+  content: '';
+}
+[data-theme='vinyl'] .banner-presence .presence-dot {
+  display: none;
+}
+[data-theme='vinyl'] .banner-tools button {
+  background: transparent;
+  color: #f3e0c4;
+  border-color: rgba(243, 224, 196, 0.4);
+  font-size: 12px;
+}
+[data-theme='vinyl'] .banner-call {
+  z-index: 5;
+  background: #f3e0c4;
+  color: #2b1912;
+}
+[data-theme='vinyl'] .muse-stream,
+[data-theme='vinyl'] .muse-composer-wrap {
+  position: relative;
+  z-index: 4;
+}
+[data-theme='vinyl'] .muse-stream {
+  padding-top: 36px;
+  clip-path: polygon(0 60px, 120px 0, 100% 0, 100% 100%, 0 100%);
+  border-top-right-radius: 18px;
+}
+[data-theme='vinyl'] .msg-time {
+  font-family: var(--mono);
+}
+
+/* =====================================================================
+ * #9 Sunrise: painted leaves and hills (mockup art) on cream, a ringed
+ * cat, a dark rounded name, a terracotta call, a dark chat sheet.
+ * ===================================================================== */
+[data-theme='sunrise'] {
+  --b-h: 330px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 270px;
+  --pt-margin: 0;
+  --pt-align: center;
+  --pt-ring: 0 0 0 4px #2f1a12;
+  --pt-disc: #c4663f;
+  --title-font: var(--f-round);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: clamp(64px, 6.6vw, 96px);
+  --title-color: #2f1a12;
+  --tag-size: 16px;
+  --tag-track: 0.18em;
+  --tag-case: uppercase;
+  --call-size: 160px;
+  --call-font: var(--f-round);
+  --call-fs: 24px;
+  --call-outline: none;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-round);
+  --brand-size: 32px;
+  --brand-align: center;
+  --brand-text-align: center;
+  --tab-bg: #c4663f;
+  --tab-ink: #fbe9d4;
+  --tab-radius: 22px;
+  --rail-font: var(--f-round);
+  --author-font: var(--f-round);
+  --comp-bg: #f4dfc4;
+}
+[data-theme='sunrise'] .chat-banner {
+  justify-content: center;
+  grid-template-columns: auto auto auto;
+  column-gap: 40px;
+  background:
+    url('./sunrise/hills.webp') left bottom / auto 84px repeat-x,
+    #f6e2c6;
+}
+[data-theme='sunrise'] .chat-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 70px;
+  background: url('./sunrise/top.webp') left top / auto 70px repeat-x;
+  -webkit-mask: linear-gradient(#000 0 55%, transparent 100%);
+  mask: linear-gradient(#000 0 55%, transparent 100%);
+  pointer-events: none;
+}
+[data-theme='sunrise'] .chat-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    url('./sunrise/edge.webp') left top / auto 100% no-repeat,
+    url('./sunrise/edge.webp') right top / auto 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 0 90px, transparent 150px calc(100% - 150px), #000 calc(100% - 90px));
+  mask: linear-gradient(90deg, #000 0 90px, transparent 150px calc(100% - 150px), #000 calc(100% - 90px));
+  pointer-events: none;
+}
+[data-theme='sunrise'] .banner-presence {
+  color: #2f1a12;
+  font-weight: 700;
+}
+[data-theme='sunrise'] .banner-presence::after {
+  content: '';
+}
+[data-theme='sunrise'] .banner-presence .presence-dot {
+  background: #c4663f;
+}
+[data-theme='sunrise'] .banner-title::after {
+  content: '';
+  display: block;
+  width: 170px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: #2f1a12;
+}
+[data-theme='sunrise'] .banner-tools button {
+  background: rgba(246, 226, 198, 0.85);
+  color: #2f1a12;
+  border-color: rgba(47, 26, 18, 0.35);
+}
+[data-theme='sunrise'] .banner-call {
+  background: #c4663f;
+  color: #fbe9d4;
+}
+[data-theme='sunrise'] .banner-call::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  border-radius: 2px;
+  background: #2f1a12;
+}
+[data-theme='sunrise'] .composer-field {
+  color: #2f1a12;
+}
+[data-theme='sunrise'] .composer-field::placeholder {
+  color: #6b4a38;
+}
+[data-theme='sunrise'] .muse-composer-pill .composer-circle-btn {
+  background: #c4663f;
+  color: #fbe9d4;
+}
+
+/* =====================================================================
+ * #12 Notebook: a serif ledger with an alphabet index across the top,
+ * ruled message rows, and a framed portrait card on the right.
+ * ===================================================================== */
+[data-theme='notebook'] {
+  --side-w: 330px;
+  --pt-size: 230px;
+  --pt-ring: 0 0 0 4px #f7e7d3, 0 0 0 6px #5a2e1c, 0 0 0 16px #f7e7d3, 0 0 0 17px rgba(90, 46, 28, 0.45);
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: italic;
+  --title-weight: 700;
+  --title-size: 46px;
+  --title-color: #3c2016;
+  --tag-font: var(--f-soft);
+  --tag-style: italic;
+  --tag-size: 18px;
+  --call-size: 150px;
+  --call-font: var(--f-soft);
+  --call-fs: 32px;
+  --call-weight: 600;
+  --call-outline: 1.5px solid rgba(90, 46, 28, 0.5);
+  --call-outline-off: 14px;
+  --call-shadow: inset 0 0 0 5px #c0603c, inset 0 0 0 7px #f7e7d3;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-style: italic;
+  --brand-size: 28px;
+  --tab-bg: #f7e7d3;
+  --tab-ink: #3c2016;
+  --tab-radius: 20px;
+  --rail-font: Georgia, serif;
+  --rail-fs: 16px;
+  --author-font: Georgia, serif;
+  --author-size: 16px;
+  --msg-font: Georgia, 'Fraunces Variable', serif;
+  --msg-size: 15.5px;
+  --comp-border: 1.5px solid #5a2e1c;
+  --col-bg: #f3dcc2;
+}
+[data-theme='notebook'] .muse-chat-col {
+  position: relative;
+  padding: 196px 14px 14px;
+  background: #f3dcc2;
+}
+[data-theme='notebook'] .muse-chat-col::before {
+  content: '\2726  Balsada';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 10px;
+  height: 130px;
+  padding: 26px 0 0 44px;
+  border: 1.5px solid rgba(90, 46, 28, 0.55);
+  border-radius: 30px 30px 0 0;
+  background:
+    radial-gradient(circle at 80% 175%, #c0603c 0 190px, transparent 191px),
+    radial-gradient(circle at 95% 150%, #d98d66 0 150px, transparent 151px),
+    radial-gradient(circle at 63% 165%, #d98d66 0 140px, transparent 141px),
+    radial-gradient(circle at 104% 190%, #a94f30 0 150px, transparent 151px),
+    #f7e7d3;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 46px;
+  color: #3c2016;
+  white-space: pre;
+  pointer-events: none;
+}
+[data-theme='notebook'] .muse-chat-col::after {
+  content: 'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 140px;
+  height: 46px;
+  padding: 8px 40px 0;
+  border: 1.5px solid rgba(90, 46, 28, 0.55);
+  border-radius: 22px 22px 0 0;
+  background:
+    linear-gradient(#c0603c, #c0603c) 72px 6px / 42px 40px no-repeat,
+    #f4dcc1;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #3c2016;
+  text-align: justify;
+  text-align-last: justify;
+  pointer-events: none;
+}
+[data-theme='notebook'] .chat-banner {
+  margin-left: 10px;
+  border: 1.5px solid rgba(90, 46, 28, 0.55);
+  border-radius: 26px;
+  background: #f7e7d3;
+  box-shadow: inset 0 0 0 6px #f7e7d3, inset 0 0 0 7px rgba(90, 46, 28, 0.3);
+}
+[data-theme='notebook'] .banner-name::after {
+  content: '\2014  \2726  \2014';
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: normal;
+  color: #c0603c;
+}
+[data-theme='notebook'] .banner-presence {
+  color: #3c2016;
+}
+[data-theme='notebook'] .banner-presence .presence-dot {
+  display: none;
+}
+[data-theme='notebook'] .banner-tools button {
+  background: transparent;
+  color: #3c2016;
+  border-color: rgba(60, 32, 22, 0.35);
+  font-family: Georgia, serif;
+}
+[data-theme='notebook'] .banner-call {
+  background: #c0603c;
+  color: #fbeadb;
+}
+[data-theme='notebook'] .muse-stream {
+  border: 1.5px solid rgba(90, 46, 28, 0.55);
+  border-bottom: none;
+  border-radius: 0;
+  background: #f9ecdc;
+}
+[data-theme='notebook'] .muse-composer-wrap {
+  border: 1.5px solid rgba(90, 46, 28, 0.55);
+  border-top: none;
+  border-radius: 0 0 26px 26px;
+  background: #f9ecdc;
+}
+[data-theme='notebook'] .msg-row {
+  border-bottom: 1px dashed rgba(90, 46, 28, 0.3);
+}
+
+/* =====================================================================
+ * #20 Scrapbook: a paper card with spiral rings and handwriting, a torn
+ * terracotta header strip (mockup art), paper messages.
+ * ===================================================================== */
+[data-theme='scrapbook'] {
+  --hand: 'Segoe Print', 'Ink Free', 'Comic Sans MS', cursive;
+  --side-w: 320px;
+  --pt-size: 230px;
+  --pt-ring: 0 0 0 3px #3b2116, 0 0 0 9px #efdcc0, 0 0 0 10px rgba(59, 33, 22, 0.4);
+  --pt-disc: #c0603c;
+  --title-font: var(--hand);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: 42px;
+  --title-track: 0;
+  --title-color: #3b2116;
+  --tag-font: var(--hand);
+  --tag-size: 14px;
+  --call-size: 132px;
+  --call-font: var(--hand);
+  --call-fs: 24px;
+  --call-weight: 700;
+  --call-outline: none;
+  --call-shadow: 0 6px 16px rgba(59, 33, 22, 0.3);
+  --brand: flex;
+  --brand-font: var(--hand);
+  --brand-size: 28px;
+  --tab-bg: #efdcc0;
+  --tab-ink: #3b2116;
+  --tab-radius: 6px;
+  --rail-font: var(--hand);
+  --rail-fs: 15px;
+  --author-font: var(--hand);
+  --author-size: 16px;
+  --comp-bg: #f6e8d4;
+  --comp-border: 1.5px solid rgba(59, 33, 22, 0.35);
+  --col-bg: #f3e3cb;
+}
+[data-theme='scrapbook'] .chat-banner {
+  position: relative;
+  overflow: visible;
+  padding-right: 40px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(59, 33, 22, 0.06) 27px 28px),
+    #efdcc0;
+  box-shadow: 4px 0 0 rgba(59, 33, 22, 0.12);
+}
+[data-theme='scrapbook'] .chat-banner::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  right: -18px;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  background: url('./scrapbook/ring.webp') center top / 34px auto repeat-y;
+  pointer-events: none;
+}
+[data-theme='scrapbook'] .banner-name {
+  transform: rotate(-4deg);
+}
+[data-theme='scrapbook'] .banner-presence {
+  display: inline-flex;
+  padding: 4px 14px;
+  background: #e8cfae;
+  color: #3b2116;
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 4px rgba(59, 33, 22, 0.15);
+}
+[data-theme='scrapbook'] .banner-presence .presence-dot {
+  background: #c0603c;
+}
+[data-theme='scrapbook'] .banner-tools button {
+  background: transparent;
+  color: #3b2116;
+  border-color: rgba(59, 33, 22, 0.3);
+  font-family: var(--hand);
+}
+[data-theme='scrapbook'] .banner-call {
+  margin-top: auto;
+  background: #c0603c;
+  color: #fbe9d6;
+}
+[data-theme='scrapbook'] .muse-chat-col::before {
+  content: 'Balsada';
+  grid-column: 2;
+  grid-row: 1;
+  height: 130px;
+  padding: 14px 0 0 50px;
+  background: url('./scrapbook/torn.webp') left top / auto 140px repeat-x;
+  font-family: 'Segoe Print', 'Ink Free', cursive;
+  font-weight: 700;
+  font-size: 40px;
+  color: #f8e8d4;
+  transform: none;
+}
+[data-theme='scrapbook'] .muse-stream {
+  padding-left: 30px;
+  background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(59, 33, 22, 0.05) 27px 28px);
+}
+[data-theme='scrapbook'] .msg-row {
+  border-bottom: 1px solid rgba(59, 33, 22, 0.1);
+}
+
+/* =====================================================================
+ * #21 Specimen: a type-specimen header with a giant "Aa", a portrait card
+ * with a big serif name and a "Bb" glyph, serif messages between rules.
+ * ===================================================================== */
+[data-theme='specimen'] {
+  --side-w: 300px;
+  --pt-size: 230px;
+  --pt-ring: 0 0 0 5px #2c1912;
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: normal;
+  --title-weight: 700;
+  --title-size: 54px;
+  --title-track: -0.02em;
+  --title-color: #2c1912;
+  --tag-size: 12px;
+  --tag-track: 0.24em;
+  --tag-case: uppercase;
+  --call-size: 124px;
+  --call-font: var(--f-soft);
+  --call-fs: 24px;
+  --call-style: italic;
+  --call-weight: 600;
+  --call-outline: none;
+  --call-shadow: 0 6px 14px rgba(44, 25, 18, 0.25);
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-size: 30px;
+  --tab-bg: #c0603c;
+  --tab-ink: #fbe9d6;
+  --tab-radius: 12px;
+  --rail-font: Georgia, serif;
+  --rail-fs: 16px;
+  --author-font: Georgia, serif;
+  --author-size: 17px;
+  --author-ai: #b4542f;
+  --msg-font: Georgia, 'Fraunces Variable', serif;
+  --msg-size: 16px;
+  --comp-border: 2px solid #2c1912;
+  --col-bg: #f8eadb;
+}
+[data-theme='specimen'] .chat-banner {
+  border-right: 1.5px solid rgba(44, 25, 18, 0.25);
+  background:
+    radial-gradient(ellipse 34% 11% at 0% 100%, #c0603c 0 99%, transparent 100%),
+    #f5e2cc;
+}
+[data-theme='specimen'] .chat-banner::after {
+  content: 'Bb';
+  margin-top: auto;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1;
+  color: #2c1912;
+  align-self: flex-end;
+}
+[data-theme='specimen'] .banner-name {
+  font-variation-settings: 'SOFT' 0, 'opsz' 144;
+}
+[data-theme='specimen'] .banner-presence {
+  color: #2c1912;
+  font-weight: 700;
+}
+[data-theme='specimen'] .banner-presence::before,
+[data-theme='specimen'] .banner-presence::after {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: #2c1912;
+  align-self: center;
+}
+[data-theme='specimen'] .banner-presence .presence-dot {
+  display: none;
+}
+[data-theme='specimen'] .banner-tools button {
+  background: transparent;
+  color: #2c1912;
+  border-color: rgba(44, 25, 18, 0.3);
+  font-family: Georgia, serif;
+}
+[data-theme='specimen'] .banner-call {
+  background: #c0603c;
+  color: #fbe9d6;
+  outline: 1.5px solid rgba(192, 96, 60, 0.5);
+  outline-offset: 10px;
+}
+[data-theme='specimen'] .muse-chat-col::before {
+  content: 'Aa';
+  grid-column: 2;
+  grid-row: 1;
+  height: 176px;
+  padding-left: 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 104% 150%, transparent 0 190px, #c0603c 191px 255px, transparent 256px),
+    linear-gradient(transparent 0 calc(100% - 1.5px), rgba(243, 224, 200, 0.4) 0) 0 0 / 100% 88px,
+    #2c1912;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'SOFT' 0, 'opsz' 144;
+  display: flex;
+  align-items: flex-end;
+  font-size: 196px;
+  font-weight: 500;
+  line-height: 0.86;
+  color: #f3e0c8;
+}
+[data-theme='specimen'] .muse-chat-col::after {
+  content: 'TYPE\A SPECIMEN\A CATALOG';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 24px 0 0 320px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  white-space: pre;
+  color: #f3e0c8;
+  pointer-events: none;
+}
+[data-theme='specimen'] .msg-row {
+  border-bottom: 1px solid rgba(44, 25, 18, 0.14);
+  padding-block: 10px;
+}
+[data-theme='specimen'] .composer-field::placeholder {
+  font-family: Georgia, serif;
+  font-style: italic;
+}

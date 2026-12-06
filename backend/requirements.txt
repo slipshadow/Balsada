@@ -1,0 +1,16 @@
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.9.0
+httpx>=0.27.0
+python-multipart>=0.0.12
+pyyaml>=6.0  # reads SKILL.md front matter
+# Optional local engines (detected automatically when installed):
+# llama-cpp-python
+# faster-whisper
+# torch
+# transformers
+# peft
+# pyttsx3
+# kokoro-onnx
+
+anthropic  # optional: Claude as a cloud provider

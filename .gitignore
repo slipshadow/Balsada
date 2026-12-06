@@ -1,0 +1,35 @@
+# Your own data: chats, memories, diaries, personas, settings, voices you mixed. Never commit.
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# Models and big generated files (downloaded on first run)
+models/
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+
+# Build output and dependencies
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# Logs, local config and secrets
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Design tool cache
+.impeccable/
+
+# Downloaded image-generation runtime (stable-diffusion.cpp binaries)
+tools/sd-cpp-vk/
+*.dll
+*.exe

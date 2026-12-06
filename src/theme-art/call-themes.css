@@ -1,0 +1,182 @@
+/* Call screen in three looks, from the user's call mockups (design-drafts/call-themes-2026-12-05):
+   light (15.png), dark (16.png) and notebook (17.png, the Scrapbook theme). The structure follows the
+   mockups; the colours come from the active theme's own palette, so all 61 themes get a matching call.
+   App.tsx picks the look (callLookFor) and the headphone cat; AvatarStage draws the glow and rings
+   from --call-glow / --call-ring / --call-rings. */
+
+.call-look {
+  --call-pane: var(--bg);
+  --call-card: transparent;
+  --call-card-border: transparent;
+  --call-tool-ink: var(--muted);
+  --call-select-bg: color-mix(in srgb, var(--text) 86%, var(--bg));
+  --call-select-ink: var(--bg);
+  --call-pill-bg: color-mix(in srgb, var(--bg) 92%, white);
+  --call-pill-ink: var(--text);
+  --call-pill-shadow: none;
+  --call-dock: color-mix(in srgb, var(--call-bg, var(--accent)) 45%, var(--bg));
+  --call-dock-ink: var(--text);
+  --call-hang-bg: var(--call-bg, var(--accent));
+  --call-hang-ink: var(--call-ink, #fff);
+  --call-cat-h: 40%;
+  background: var(--call-pane) !important;
+  border-color: transparent !important;
+}
+
+.call-look--light {
+  --call-glow: color-mix(in srgb, var(--call-bg, var(--accent)) 85%, #f0a060);
+  --call-ring: transparent;
+  --call-hang-ink: #fff8ee;
+  --call-rings: 0;
+  --call-pill-shadow: 0 0 14px 2px color-mix(in srgb, var(--call-bg, var(--accent)) 38%, transparent);
+  --call-cat-h: 40%;
+}
+
+.call-look--dark {
+  --call-pane: color-mix(in srgb, var(--bg) 82%, black);
+  --call-card: color-mix(in srgb, var(--bg) 94%, white);
+  --call-card-border: color-mix(in srgb, white 5%, transparent);
+  --call-select-bg: color-mix(in srgb, var(--bg) 88%, white);
+  --call-select-ink: var(--text);
+  --call-pill-bg: color-mix(in srgb, var(--bg) 80%, white);
+  --call-pill-ink: var(--text);
+  --call-dock: color-mix(in srgb, var(--bg) 84%, white);
+  --call-dock-ink: var(--text);
+  --call-glow: color-mix(in srgb, var(--call-bg, var(--accent)) 26%, transparent);
+  --call-ring: color-mix(in srgb, var(--call-bg, var(--accent)) 70%, var(--text));
+  --call-rings: 3;
+  --call-cat-h: 31%;
+}
+
+.call-look--notebook {
+  --call-pane: var(--rail-bg, var(--accent));
+  --call-card: color-mix(in srgb, var(--bg) 62%, white);
+  --call-tool-ink: color-mix(in srgb, var(--call-ink, #fff) 80%, transparent);
+  --call-select-bg: color-mix(in srgb, var(--text) 85%, #333);
+  --call-select-ink: #fff4e6;
+  --call-pill-bg: color-mix(in srgb, var(--text) 80%, #333);
+  --call-pill-ink: #fff4e6;
+  --call-dock: color-mix(in srgb, var(--text) 70%, #333);
+  --call-dock-ink: #f4ece4;
+  --call-hang-bg: transparent;
+  --call-hang-ink: #e2483a;
+  --call-glow: color-mix(in srgb, var(--call-bg, var(--accent)) 34%, transparent);
+  --call-ring: color-mix(in srgb, var(--call-bg, var(--accent)) 45%, var(--bg));
+  --call-rings: 4;
+  --call-cat-h: 25%;
+}
+
+/* Toolbar: persona name, voice picker, Avatar / full screen / close */
+.call-look .notes-toolbar {
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--call-tool-ink) 22%, transparent) !important;
+  height: 46px;
+  padding: 0 16px;
+}
+.call-look--dark .notes-toolbar,
+.call-look--notebook .notes-toolbar { border-color: transparent !important; }
+.call-look .notes-title-static,
+.call-look .fmt-btn { color: var(--call-tool-ink) !important; }
+.call-look .fmt-btn:hover { background: color-mix(in srgb, var(--call-tool-ink) 14%, transparent) !important; }
+.call-look .call-voice-select {
+  background-color: var(--call-select-bg) !important;
+  color: var(--call-select-ink) !important;
+  border: 0 !important;
+  min-width: 150px;
+}
+
+/* Stage and card */
+.call-look .avatar-split-stage--call {
+  background: transparent !important;
+  padding: 10px 0 4px;
+}
+.call-look--dark .avatar-split-stage--call,
+.call-look--notebook .avatar-split-stage--call { padding: 10px 14.5% 4px; }
+.call-look .muse-call-card {
+  max-width: none;
+  background: var(--call-card) !important;
+  border: 1px solid var(--call-card-border);
+  border-radius: 22px;
+}
+.call-look .avatar-stage { background: transparent !important; }
+
+.call-cat-wrap {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  height: var(--call-cat-h, 40%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+.call-cat {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  animation: call-cat-breathe 4.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes call-cat-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5%) scale(1.012, 0.992); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-cat { animation: none; }
+}
+
+/* Status pills (Ready / Speaking ... and the emotion) */
+.call-look .avatar-hud-top { top: 16px; left: 16px; right: 16px; }
+.call-look--light .avatar-hud-top { left: 16%; right: 16%; top: 14px; }
+.call-look .state-pill,
+.call-look .emotion-pill {
+  background: var(--call-pill-bg) !important;
+  color: var(--call-pill-ink) !important;
+  box-shadow: var(--call-pill-shadow);
+  border: 0 !important;
+  backdrop-filter: none;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.call-look .state-dot { background: var(--call-bg, var(--accent)); }
+.call-look .state-pill--speaking .state-dot { background: #4f8fe8; }
+.call-look .state-pill--listening .state-dot { background: #3fa45b; }
+.call-look .state-pill--thinking .state-dot { background: var(--call-bg, var(--accent)); }
+.call-look .avatar-caption span {
+  background: color-mix(in srgb, var(--call-dock) 92%, transparent) !important;
+  color: var(--call-dock-ink) !important;
+}
+
+/* Dock: captions, speaker, mic, hang up */
+.call-look .muse-call-pill-4 {
+  background: var(--call-dock) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 10px;
+  gap: 10px;
+  bottom: 14px;
+}
+.call-look .call4-btn { color: var(--call-dock-ink) !important; }
+.call-look .call4-btn:hover { background: color-mix(in srgb, var(--call-dock-ink) 12%, transparent) !important; }
+.call-look .call4-btn--muted { color: #e8a23a !important; }
+.call-look .call4-btn--hangup {
+  background: var(--call-hang-bg) !important;
+  color: var(--call-hang-ink) !important;
+}
+.call-look--light .call4-btn--hangup { width: 44px; height: 44px; border-radius: 50%; }
+.call-look--dark .muse-call-pill-4 { padding-right: 0; overflow: hidden; }
+.call-look--dark .call4-btn--hangup {
+  width: 58px; height: 52px; margin: -6px 0; border-radius: 0 999px 999px 0;
+}
+.call-look .call4-btn--hangup:hover { filter: brightness(1.08); }
+
+/* Sizes measured on the mockups: the dock is about a tenth of the pane's height, the pills ~22px. */
+.call-look .state-pill,
+.call-look .emotion-pill { padding: 5px 13px; font-size: 12.5px; min-height: 24px; }
+.call-look .muse-call-pill-4 { padding: 7px 14px; gap: 12px; bottom: 16px; }
+.call-look .call4-btn { width: 50px; height: 44px; }
+.call-look .call4-btn svg { width: 22px; height: 22px; }
+.call-look--light .call4-btn--hangup { width: 50px; height: 50px; margin: -3px -6px -3px 0; }
+.call-look--dark .muse-call-pill-4 { padding-right: 0; }
+.call-look--dark .call4-btn--hangup { width: 64px; height: 58px; margin: -7px 0; }

@@ -1,0 +1,639 @@
+/*
+ * Themes 22, 23, 24, 25, 26, 29, 34, each matched to its numbered mockup.
+ * Canyon hills, Gazette masthead, Sketchbook figures and Almanac engravings are
+ * crops of the mockups' own art; the rest is drawn in CSS.
+ */
+
+/* ===== #22 Canyon: painted hills and sun, cream serif name, paper messages ===== */
+[data-theme='canyon'] {
+  --b-h: 280px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 250px;
+  --pt-margin: 0 0 -26px;
+  --pt-ring: 0 0 0 5px #f4e2c8, 0 0 0 9px #8d3f22;
+  --pt-disc: #c4673f;
+  --title-font: var(--f-soft);
+  --title-style: normal;
+  --title-weight: 800;
+  --title-size: clamp(56px, 5.4vw, 80px);
+  --title-color: #f8e8d2;
+  --tag-size: 15px;
+  --tag-track: 0.18em;
+  --tag-case: uppercase;
+  --call-size: 132px;
+  --call-font: var(--f-soft);
+  --call-fs: 28px;
+  --call-weight: 700;
+  --call-outline: none;
+  --call-shadow: inset 0 0 0 5px #b4522e, inset 0 0 0 8px #f4e2c8, 0 0 0 5px #8d3f22;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-style: italic;
+  --brand-size: 28px;
+  --tab-bg: #e9b58e;
+  --tab-ink: #3a1e12;
+  --tab-radius: 18px;
+  --author-font: var(--f-soft);
+  --author-size: 17px;
+  --msg-size: 16px;
+  --comp-border: 2px solid #b4522e;
+}
+[data-theme='canyon'] .chat-banner {
+  background: url('./canyon/hills.webp') left center / auto 100% repeat-x, #b85633;
+}
+[data-theme='canyon'] .banner-title {
+  text-shadow: 0 2px 10px rgba(58, 24, 12, 0.55);
+}
+[data-theme='canyon'] .banner-presence { color: #f8e8d2; font-weight: 700; }
+[data-theme='canyon'] .banner-presence .presence-dot { display: none; }
+[data-theme='canyon'] .banner-presence::before { content: '\2726'; margin-right: 8px; }
+[data-theme='canyon'] .banner-tools button {
+  background: rgba(58, 24, 12, 0.55);
+  color: #f8e8d2;
+  border-color: rgba(248, 232, 210, 0.4);
+}
+[data-theme='canyon'] .banner-call { background: #b4522e; color: #f8e8d2; }
+[data-theme='canyon'] .msg-time { color: #b4522e; }
+
+/* ===== #23 Gazette: a newspaper masthead and dateline, ruled columns ===== */
+[data-theme='gazette'] {
+  --side-w: 320px;
+  --pt-size: 220px;
+  --pt-ring: 0 0 0 4px #3a2418;
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: normal;
+  --title-weight: 800;
+  --title-size: 40px;
+  --title-color: #2c1a10;
+  --tag-size: 12px;
+  --tag-track: 0.24em;
+  --tag-case: uppercase;
+  --call-size: auto;
+  --call-radius: 22px;
+  --call-font: var(--f-soft);
+  --call-fs: 30px;
+  --call-weight: 700;
+  --call-outline: none;
+  --call-shadow: 0 0 0 3px #f1dfc4, 0 0 0 5px #3a2418;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-size: 28px;
+  --tab-bg: #f1dfc4;
+  --tab-ink: #2c1a10;
+  --tab-radius: 8px;
+  --rail-font: Georgia, serif;
+  --author-font: var(--f-soft);
+  --author-size: 17px;
+  --msg-font: Georgia, serif;
+  --msg-size: 15.5px;
+  --comp-radius: 4px;
+  --comp-border: 2px solid #3a2418;
+  --col-bg: #f1dfc4;
+}
+[data-theme='gazette'] .muse-chat-col {
+  position: relative;
+  padding-top: 150px;
+  background: #f1dfc4;
+}
+[data-theme='gazette'] .muse-chat-col::before {
+  content: 'Balsada';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 112px;
+  padding: 6px 0 0 30px;
+  border-bottom: 3px double #3a2418;
+  background: url('./gazette/mast.webp') right top / auto 112px no-repeat, #f1dfc4;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'SOFT' 0, 'opsz' 144;
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #2c1a10;
+  pointer-events: none;
+}
+[data-theme='gazette'] .muse-chat-col::after {
+  content: 'VOL. I, NO. 23            \2014  CHAT \00B7 CALL \00B7 BE WITH YOUR COMPANION  \2014            BALSADA LOCAL EDITION';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 115px;
+  height: 30px;
+  padding: 6px 30px 0;
+  border-bottom: 1.5px solid #3a2418;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: pre;
+  overflow: hidden;
+  color: #2c1a10;
+  pointer-events: none;
+}
+[data-theme='gazette'] .chat-banner {
+  border-left: 1.5px solid #3a2418;
+  background:
+    radial-gradient(rgba(58, 36, 24, 0.22) 1.2px, transparent 1.6px) 0 0 / 6px 6px,
+    #f1dfc4;
+}
+[data-theme='gazette'] .chat-banner::before {
+  content: 'Your Companion';
+  align-self: stretch;
+  padding-bottom: 6px;
+  border-bottom: 3px double #3a2418;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #2c1a10;
+}
+[data-theme='gazette'] .banner-name::before,
+[data-theme='gazette'] .banner-name::after { content: ' \2014 '; font-weight: 400; }
+[data-theme='gazette'] .banner-presence { color: #2c1a10; font-weight: 700; }
+[data-theme='gazette'] .banner-presence .presence-dot { display: none; }
+[data-theme='gazette'] .banner-tools button {
+  background: #f1dfc4;
+  color: #2c1a10;
+  border-color: #3a2418;
+  border-radius: 3px;
+  font-family: Georgia, serif;
+}
+[data-theme='gazette'] .banner-call {
+  width: 200px;
+  height: 76px;
+  background: #c0603c;
+  color: #fbeadb;
+}
+[data-theme='gazette'] .muse-stream::before {
+  content: 'Our Conversation';
+  display: block;
+  margin: 4px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #3a2418;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #2c1a10;
+}
+[data-theme='gazette'] .msg-row { border-bottom: 1px solid rgba(58, 36, 24, 0.3); }
+
+/* ===== #24 Linen: big serif greeting with cut-paper shapes, a plain portrait card ===== */
+[data-theme='linen'] {
+  --side-w: 290px;
+  --pt-size: 220px;
+  --pt-ring: 0 0 0 5px #2b1a12;
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: normal;
+  --title-weight: 800;
+  --title-size: 48px;
+  --title-color: #2b1a12;
+  --tag-size: 12px;
+  --tag-track: 0.28em;
+  --tag-case: uppercase;
+  --call-size: 112px;
+  --call-font: var(--f-round);
+  --call-fs: 20px;
+  --call-outline: none;
+  --call-shadow: none;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-size: 30px;
+  --tab-bg: #f8eadb;
+  --tab-ink: #2b1a12;
+  --tab-radius: 999px;
+  --msg-size: 14.5px;
+  --author-size: 14px;
+  --comp-border: 2px solid #2b1a12;
+  --col-bg: #f8eadb;
+}
+[data-theme='linen'] .chat-banner {
+  border-right: 1.5px solid rgba(43, 26, 18, 0.15);
+  background:
+    radial-gradient(circle at 100% 108%, #c0603c 0 120px, transparent 121px),
+    #f5e2cc;
+}
+[data-theme='linen'] .banner-title::after {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: #c0603c;
+}
+[data-theme='linen'] .banner-presence { color: #2b1a12; font-weight: 600; }
+[data-theme='linen'] .banner-presence .presence-dot { display: none; }
+[data-theme='linen'] .banner-tools button {
+  background: transparent;
+  color: #2b1a12;
+  border-color: rgba(43, 26, 18, 0.3);
+}
+[data-theme='linen'] .banner-call { background: #c0603c; color: #fbeadb; }
+[data-theme='linen'] .muse-chat-col::before {
+  content: 'Good to see you.';
+  grid-column: 2;
+  grid-row: 1;
+  height: 116px;
+  padding: 20px 0 0 30px;
+  border-bottom: 2px solid #c0603c;
+  background:
+    linear-gradient(90deg, transparent 0 calc(100% - 140px), #2b1a12 calc(100% - 140px)) right bottom / 140px 70px no-repeat,
+    radial-gradient(circle at 70% 115%, #c0603c 0 110px, transparent 111px),
+    #f8eadb;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'SOFT' 0, 'opsz' 144;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #2b1a12;
+}
+[data-theme='linen'] .muse-chat-col::after {
+  content: 'CHAT WITH BALSADA';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 22px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #2b1a12;
+  pointer-events: none;
+}
+
+/* ===== #25 Field Notes: a dark record sleeve with a slanted name, mono caps ===== */
+[data-theme='field-notes'] {
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  --b-h: 290px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 260px;
+  --pt-margin: 0 0 -20px;
+  --pt-ring: 0 0 0 6px #f1dcc0, 0 0 0 10px #c0603c;
+  --pt-disc: #c0603c;
+  --title-font: Impact, var(--f-cond), sans-serif;
+  --title-style: italic;
+  --title-weight: 400;
+  --title-size: clamp(72px, 7vw, 104px);
+  --title-track: 0.01em;
+  --title-case: uppercase;
+  --title-color: #f1dcc0;
+  --title-transform: rotate(-12deg) skewX(-6deg);
+  --tag-font: var(--mono);
+  --tag-size: 15px;
+  --tag-track: 0.26em;
+  --tag-case: uppercase;
+  --chip-radius: 2px;
+  --chip-font: var(--mono);
+  --call-size: 128px;
+  --call-font: var(--mono);
+  --call-fs: 17px;
+  --call-weight: 700;
+  --call-case: uppercase;
+  --call-outline: none;
+  --call-shadow: 0 0 0 5px #2c1a12, 0 0 0 7px #f1dcc0;
+  --call-align: end;
+  --call-margin: 0 0 -30px;
+  --brand: flex;
+  --brand-font: 'Brush Script MT', 'Segoe Script', cursive;
+  --brand-style: italic;
+  --brand-size: 36px;
+  --tab-bg: #f1dcc0;
+  --tab-ink: #2c1a12;
+  --tab-radius: 0;
+  --tab-clip: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  --rail-font: var(--mono);
+  --rail-fs: 14px;
+  --rail-case: uppercase;
+  --rail-track: 0.14em;
+  --author-font: var(--mono);
+  --author-size: 14px;
+  --author-case: uppercase;
+  --comp-radius: 0;
+  --comp-border: 2px solid #2c1a12;
+}
+[data-theme='field-notes'] .chat-banner {
+  isolation: auto;
+  overflow: visible;
+  z-index: 5;
+  border-bottom: 6px solid #c0603c;
+  box-shadow: 0 3px 0 #f1dcc0;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, #c0603c 18px 30px) right bottom / 160px 90px no-repeat,
+    radial-gradient(circle at 70% 26%, #c0603c 0 64px, transparent 65px),
+    radial-gradient(rgba(241, 220, 192, 0.07) 1px, transparent 1.5px) 0 0 / 5px 5px,
+    #2c1a12;
+}
+[data-theme='field-notes'] .banner-title { padding-bottom: 20px; }
+[data-theme='field-notes'] .banner-presence {
+  color: #f1dcc0;
+  margin-top: 48px;
+  padding-left: 40px;
+}
+[data-theme='field-notes'] .banner-presence .presence-dot { display: none; }
+[data-theme='field-notes'] .banner-tools { margin-top: 12px; }
+[data-theme='field-notes'] .banner-tools button {
+  background: transparent;
+  color: #f1dcc0;
+  border-color: rgba(241, 220, 192, 0.45);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+[data-theme='field-notes'] .banner-call { background: #c0603c; color: #f1dcc0; }
+[data-theme='field-notes'] .muse-composer-pill {
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+
+/* ===== #26 Sketchbook: a paper page with field-guide figures (mockup art) ===== */
+[data-theme='sketchbook'] {
+  --b-h: 270px;
+  --sky: none;
+  --wave: none;
+  --pt-size: 240px;
+  --pt-margin: 0;
+  --pt-align: center;
+  --pt-ring: 0 0 0 4px #3a2117, 0 0 0 10px #ecd6b8, 0 0 0 11px rgba(58, 33, 23, 0.35);
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: normal;
+  --title-weight: 800;
+  --title-size: clamp(48px, 4.4vw, 64px);
+  --title-color: #3a2117;
+  --tag-size: 13px;
+  --tag-track: 0.22em;
+  --tag-case: uppercase;
+  --call-size: 132px;
+  --call-font: var(--f-soft);
+  --call-fs: 26px;
+  --call-weight: 600;
+  --call-outline: none;
+  --call-shadow: inset 0 0 0 4px #c0603c, inset 0 0 0 7px #f3e2c8, 0 0 0 4px #3a2117;
+  --brand: flex;
+  --brand-font: 'Brush Script MT', 'Segoe Script', cursive;
+  --brand-style: italic;
+  --brand-size: 38px;
+  --brand-align: center;
+  --brand-text-align: center;
+  --tab-bg: #ecd6b8;
+  --tab-ink: #3a2117;
+  --tab-radius: 4px;
+  --rail-font: var(--f-soft);
+  --rail-style: italic;
+  --rail-fs: 16px;
+  --author-font: var(--f-soft);
+  --author-size: 17px;
+  --msg-font: Georgia, serif;
+  --msg-size: 16px;
+  --comp-border: 1.5px solid rgba(58, 33, 23, 0.45);
+}
+[data-theme='sketchbook'] .chat-banner {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  column-gap: 24px;
+  border-bottom: 2px solid rgba(58, 33, 23, 0.3);
+  background:
+    url('./sketchbook/figs.webp') 0 0 / auto 150px no-repeat,
+    #ecd6b8;
+  background-position: 0 0, 0 0;
+}
+[data-theme='sketchbook'] .chat-banner::after {
+  content: '';
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  height: 150px;
+  background: url('./sketchbook/figs.webp') center / contain no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+[data-theme='sketchbook'] .chat-banner { background: #ecd6b8; }
+[data-theme='sketchbook'] .banner-call { grid-column: 4; background: #c0603c; color: #fbeadb; }
+[data-theme='sketchbook'] .banner-call::after {
+  content: '\2713  local\A\2713  private\A\2713  always here';
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 18px;
+  white-space: pre;
+  font-family: 'Segoe Print', 'Ink Free', cursive;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3a2117;
+  text-align: left;
+}
+[data-theme='sketchbook'] .chat-banner { padding-right: 130px; }
+[data-theme='sketchbook'] .banner-name::after { content: ' \2726'; font-size: 0.5em; vertical-align: middle; }
+[data-theme='sketchbook'] .banner-presence {
+  display: inline-flex;
+  padding: 3px 12px;
+  border-radius: 4px;
+  background: #c0603c;
+  color: #fbeadb;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 14px;
+}
+[data-theme='sketchbook'] .banner-presence .presence-dot { background: #fbeadb; }
+[data-theme='sketchbook'] .banner-tools button {
+  background: transparent;
+  color: #3a2117;
+  border-color: rgba(58, 33, 23, 0.35);
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+/* ===== #29 Almanac: celestial engraving header (mockup art), a star-chart card ===== */
+[data-theme='almanac'] {
+  --side-w: 300px;
+  --pt-size: 210px;
+  --pt-ring: 0 0 0 5px #4a2617, 0 0 0 14px #f1dfc4, 0 0 0 15px rgba(74, 38, 23, 0.5);
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: italic;
+  --title-weight: 700;
+  --title-size: 40px;
+  --title-color: #3a1e12;
+  --tag-font: var(--f-soft);
+  --tag-style: italic;
+  --tag-size: 16px;
+  --call-size: 116px;
+  --call-font: var(--f-soft);
+  --call-fs: 22px;
+  --call-weight: 600;
+  --call-outline: 1px solid rgba(74, 38, 23, 0.5);
+  --call-outline-off: 14px;
+  --call-shadow: inset 0 0 0 4px #c0603c, inset 0 0 0 6px #f1dfc4;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-style: italic;
+  --brand-size: 28px;
+  --brand-align: center;
+  --brand-text-align: center;
+  --tab-bg: #f1dfc4;
+  --tab-ink: #3a1e12;
+  --tab-radius: 50%;
+  --rail-font: var(--f-soft);
+  --rail-style: italic;
+  --author-font: var(--f-soft);
+  --author-size: 17px;
+  --msg-font: Georgia, serif;
+  --msg-size: 15.5px;
+  --comp-border: 1.5px solid rgba(74, 38, 23, 0.5);
+  --col-bg: #f4e4cc;
+}
+[data-theme='almanac'] .rail-btn--active,
+[data-theme='almanac'] .rail-btn--active:hover { border-radius: 14px; }
+[data-theme='almanac'] .chat-banner {
+  border-right: 1.5px solid rgba(74, 38, 23, 0.35);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 27%, rgba(74, 38, 23, 0.1) 0 0.6deg, transparent 0.6deg 15deg),
+    radial-gradient(circle at 50% 27%, transparent 0 150px, rgba(74, 38, 23, 0.25) 151px 152px, transparent 153px),
+    #f1dfc4;
+}
+[data-theme='almanac'] .banner-name::before,
+[data-theme='almanac'] .banner-name::after { content: '\2726'; font-size: 0.45em; vertical-align: middle; margin: 0 8px; color: #c0603c; font-style: normal; }
+[data-theme='almanac'] .banner-presence { color: #3a1e12; }
+[data-theme='almanac'] .banner-presence .presence-dot { background: #c0603c; }
+[data-theme='almanac'] .banner-tools button {
+  background: transparent;
+  color: #3a1e12;
+  border-color: rgba(58, 30, 18, 0.35);
+  font-family: Georgia, serif;
+}
+[data-theme='almanac'] .banner-call { margin-top: auto; background: #c0603c; color: #fbeadb; }
+[data-theme='almanac'] .muse-chat-col::before {
+  content: 'Balsada';
+  grid-column: 2;
+  grid-row: 1;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid #f1dfc4;
+  background:
+    url('./almanac/sphere.webp') left center / auto 100% no-repeat,
+    url('./almanac/cat.webp') right center / auto 100% no-repeat,
+    linear-gradient(90deg, #975b3c, #73351f);
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 64px;
+  color: #f8e6cf;
+  text-shadow: 0 2px 12px rgba(60, 24, 10, 0.6);
+}
+[data-theme='almanac'] .muse-chat-col::after {
+  content: 'Your Local AI Companion';
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: 16px;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #f8e6cf;
+  pointer-events: none;
+}
+[data-theme='almanac'] .muse-chat-col { padding-bottom: 0; }
+
+/* ===== #34 Deco: a sunburst arch over the chat, a dark arched portrait panel ===== */
+[data-theme='deco'] {
+  --side-w: 320px;
+  --side-justify: center;
+  --pt-size: 230px;
+  --pt-radius: 50%;
+  --pt-ring: 0 0 0 5px #e9c9a2, 0 0 0 9px #2a170f, 0 0 0 11px #e9c9a2;
+  --pt-disc: #c0603c;
+  --title-font: var(--f-soft);
+  --title-style: italic;
+  --title-weight: 700;
+  --title-size: 50px;
+  --title-color: #f3dfc4;
+  --tag-font: var(--f-soft);
+  --tag-style: italic;
+  --tag-size: 18px;
+  --call-size: 140px;
+  --call-font: var(--f-soft);
+  --call-fs: 30px;
+  --call-style: italic;
+  --call-weight: 600;
+  --call-outline: none;
+  --call-shadow: 0 0 0 4px #2a170f, 0 0 0 6px #e9c9a2;
+  --brand: flex;
+  --brand-font: var(--f-soft);
+  --brand-size: 26px;
+  --brand-case: uppercase;
+  --brand-track: 0.08em;
+  --tab-bg: #e9c9a2;
+  --tab-ink: #2a170f;
+  --tab-radius: 999px;
+  --rail-font: Georgia, serif;
+  --author-font: var(--f-soft);
+  --author-style: italic;
+  --author-size: 18px;
+  --msg-font: Georgia, serif;
+  --msg-size: 15.5px;
+  --comp-border: 2px solid #8a4a2e;
+  --col-bg: #f6e6d2;
+}
+[data-theme='deco'] .chat-banner {
+  margin: 10px 10px 10px 0;
+  border: 2px solid #e9c9a2;
+  border-radius: 160px 160px 10px 10px;
+  box-shadow: inset 0 0 0 6px #2a170f, inset 0 0 0 8px rgba(233, 201, 162, 0.6);
+  background:
+    repeating-conic-gradient(from 270deg at 50% 100%, #c0603c 0 5deg, #2a170f 5deg 10deg) center bottom / 100% 26% no-repeat,
+    #2a170f;
+}
+[data-theme='deco'] .banner-name::after {
+  content: '\2014\2014\2014  \25C6  \2014\2014\2014';
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: normal;
+  color: #e9c9a2;
+  letter-spacing: 0.1em;
+}
+[data-theme='deco'] .banner-presence { color: #f3dfc4; }
+[data-theme='deco'] .banner-presence .presence-dot { display: none; }
+[data-theme='deco'] .banner-tools button {
+  background: transparent;
+  color: #f3dfc4;
+  border-color: rgba(233, 201, 162, 0.45);
+  font-family: Georgia, serif;
+}
+[data-theme='deco'] .banner-call { background: #c0603c; color: #fbeadb; }
+[data-theme='deco'] .muse-chat-col::before {
+  content: 'BALSADA';
+  grid-column: 1;
+  grid-row: 1;
+  height: 108px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10px;
+  background:
+    radial-gradient(ellipse 22% 70% at 50% 100%, #2a170f 0 99%, transparent 100%),
+    repeating-conic-gradient(from 270deg at 50% 100%, #c0603c 0 4deg, #e5a77c 4deg 6deg, #2a170f 6deg 10deg),
+    #2a170f;
+  border-bottom: 3px solid #e9c9a2;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-variation-settings: 'SOFT' 0;
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f3dfc4;
+}
+[data-theme='deco'] .muse-chat-col::after {
+  content: 'LOCAL AI COMPANION';
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: 14px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: #e9c9a2;
+  pointer-events: none;
+}
+[data-theme='deco'] .msg-row { border-bottom: 1px solid rgba(138, 74, 46, 0.25); }

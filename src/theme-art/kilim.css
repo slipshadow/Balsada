@@ -1,0 +1,348 @@
+/*
+ * #32 Kilim, matched to mockup 32. The woven textile is the mockup's own art
+ * (cropped and mirrored so it tiles); sizes are the mockup's, scaled from its
+ * 1672px canvas to a 1440px window (x0.86).
+ */
+[data-theme='kilim'] {
+  --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+  --kil-dark: #2a140b;
+  --kil-cream: #f0d6b4;
+  --kil-terra: #b35738;
+  --kil-terra-hi: #c46643;
+  --kil-tan: #c9a283;
+}
+
+/* ---------- Banner: the woven band with its fringe ---------- */
+[data-theme='kilim'] .chat-banner,
+[data-theme='kilim'] .tab-banner {
+  background: var(--bg) url('./kilim/band.webp') left top / auto 288px repeat-x;
+}
+[data-theme='kilim'] .banner-sky,
+[data-theme='kilim'] .banner-front {
+  display: none;
+}
+[data-theme='kilim'] .chat-banner {
+  height: 300px;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: start;
+  column-gap: 30px;
+  padding: 0 40px;
+}
+/* Cat in a big double ring that overlaps the fringe */
+[data-theme='kilim'] .banner-portrait {
+  align-self: start;
+  width: 268px;
+  height: 268px;
+  margin: 4px 0 0;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--kil-dark);
+  box-shadow: 0 0 0 5px var(--kil-terra), 0 0 0 10px var(--kil-dark);
+}
+[data-theme='kilim'] .banner-disc {
+  background: var(--kil-terra);
+}
+
+[data-theme='kilim'] .banner-title {
+  align-self: start;
+  margin: 34px -70px 0;
+  padding: 26px 70px 30px;
+  text-align: center;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(42, 20, 11, 0.98) 0 64%, rgba(42, 20, 11, 0) 100%);
+}
+[data-theme='kilim'] .banner-title::before,
+[data-theme='kilim'] .banner-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 14px;
+  margin: 0 auto 8px;
+  background: url('./kilim-chevron.svg') center / contain no-repeat;
+  transform: scaleY(-1);
+}
+[data-theme='kilim'] .banner-title::after {
+  display: none;
+}
+[data-theme='kilim'] .banner-name {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 56px;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .banner-presence {
+  justify-content: center;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .banner-presence .presence-dot {
+  display: none;
+}
+[data-theme='kilim'] .banner-tools {
+  justify-content: center;
+  margin-top: 10px;
+}
+[data-theme='kilim'] .banner-tools button {
+  height: 30px;
+  border: 1px solid rgba(240, 214, 180, 0.35);
+  border-radius: 4px;
+  background: rgba(42, 20, 11, 0.8);
+  color: var(--kil-cream);
+  font-size: 13px;
+}
+[data-theme='kilim'] .banner-tools button:hover {
+  background: var(--kil-terra);
+  border-color: var(--kil-terra);
+}
+
+/* Divider + terracotta Call with a cream ring */
+[data-theme='kilim'] .banner-call {
+  align-self: start;
+  margin: 64px 0 0 30px;
+  width: 142px;
+  height: 142px;
+  background: var(--kil-terra);
+  color: var(--kil-cream);
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 4px var(--kil-terra),
+    inset 0 0 0 7px var(--kil-cream),
+    0 0 0 6px var(--kil-dark),
+    0 0 36px 30px rgba(42, 20, 11, 0.95);
+}
+[data-theme='kilim'] .banner-call::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 14px;
+  bottom: 14px;
+  width: 1.5px;
+  background: rgba(240, 214, 180, 0.55);
+}
+[data-theme='kilim'] .banner-call svg {
+  width: 40px;
+  height: 40px;
+}
+[data-theme='kilim'] .banner-call:hover {
+  background: var(--kil-terra-hi);
+}
+
+/* Tab pages: the same band, title in a dark clearing */
+[data-theme='kilim'] .tab-banner {
+  height: 288px;
+  justify-content: center;
+  padding: 0 0 70px;
+}
+[data-theme='kilim'] .tab-banner::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 520px;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(42, 20, 11, 0.97) 0 60%, rgba(42, 20, 11, 0) 100%);
+}
+[data-theme='kilim'] .tab-banner-title {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 56px;
+  color: var(--kil-cream);
+}
+
+/* ---------- Rail ---------- */
+[data-theme='kilim'] .rail-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 2px 4px 10px;
+  text-align: center;
+}
+[data-theme='kilim'] .rail-brand-mark {
+  width: 64px;
+  height: 42px;
+  background: url('./kilim-mark.svg') center / contain no-repeat;
+}
+[data-theme='kilim'] .rail-brand-name {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .rail-brand-sub {
+  font-size: 15px;
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .rail-brand-sub::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 14px;
+  margin: 6px auto 0;
+  background: url('./kilim-chevron.svg') center / contain no-repeat;
+}
+[data-theme='kilim'] .muse-rail--narrow .rail-brand-name,
+[data-theme='kilim'] .muse-rail--narrow .rail-brand-sub {
+  display: none;
+}
+[data-theme='kilim'] .muse-rail--narrow .rail-brand-mark {
+  width: 48px;
+  height: 32px;
+}
+[data-theme='kilim'] .rail-group {
+  gap: 2px;
+}
+[data-theme='kilim'] .rail-btn {
+  min-height: 48px;
+  gap: 16px;
+  padding-left: 18px;
+}
+[data-theme='kilim'] .rail-btn svg {
+  width: 27px;
+  height: 27px;
+}
+[data-theme='kilim'] .rail-btn-label {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+[data-theme='kilim'] .rail-btn--active,
+[data-theme='kilim'] .rail-btn--active:hover {
+  margin-left: -8px;
+  padding-left: 26px;
+  border-radius: 0;
+  background: var(--kil-terra);
+  clip-path: polygon(14px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 14px 100%, 0 50%);
+}
+[data-theme='kilim'] .rail-persona .rail-btn-label {
+  font-size: 17px;
+}
+/* The mockup's woven zigzag, above the companions */
+[data-theme='kilim'] .rail-personas::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  height: 72px;
+  margin: 0 -8px 6px;
+  background: url('./kilim/rail.webp') center 62% / 100% auto no-repeat;
+}
+
+/* ---------- Messages ---------- */
+[data-theme='kilim'] .muse-stream {
+  padding-top: 24px;
+}
+[data-theme='kilim'] .msg-row,
+[data-theme='kilim'] .msg-row--user,
+[data-theme='kilim'] .msg-row--assistant {
+  grid-template-columns: 53px 1fr;
+  column-gap: 20px;
+  padding-block: 7px;
+}
+[data-theme='kilim'] .msg-face {
+  width: 53px;
+  height: 53px;
+}
+[data-theme='kilim'] .msg-author {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .msg-row--assistant .msg-author {
+  color: var(--kil-terra-hi);
+}
+[data-theme='kilim'] .msg-time {
+  font-size: 13.5px;
+  color: var(--kil-tan);
+}
+[data-theme='kilim'] .msg-card {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ---------- Composer on the woven bottom band ---------- */
+[data-theme='kilim'] .muse-composer-wrap {
+  position: relative;
+  padding: 8px 64px 62px;
+}
+[data-theme='kilim'] .muse-composer-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52px;
+  background: url('./kilim/bottom.webp') left top / auto 52px repeat-x;
+}
+[data-theme='kilim'] .muse-composer-wrap::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 56px;
+  left: 50px;
+  right: 50px;
+  background: var(--kil-terra);
+  clip-path: polygon(36px 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 36px 100%, 0 50%);
+}
+[data-theme='kilim'] .muse-composer-pill {
+  position: relative;
+  height: 60px;
+  border: none;
+  border-radius: 0;
+  background: var(--kil-cream);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 26px 100%, 0 50%);
+  padding-inline: 28px;
+}
+[data-theme='kilim'] .composer-field {
+  color: var(--kil-dark);
+  font-size: 17px;
+}
+[data-theme='kilim'] .composer-field::placeholder {
+  color: #6e4a33;
+}
+[data-theme='kilim'] .muse-composer-pill .composer-circle-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--kil-terra);
+  color: var(--kil-cream);
+}
+[data-theme='kilim'] .muse-composer-pill .composer-circle-btn:first-child {
+  background: var(--kil-dark);
+}
+
+/* Short windows: drop decoration before companions get squeezed */
+@media (max-height: 880px) {
+  [data-theme='kilim'] .rail-personas::before {
+    height: 44px;
+  }
+}
+@media (max-height: 780px) {
+  [data-theme='kilim'] .rail-brand-sub,
+  [data-theme='kilim'] .rail-personas::before {
+    display: none;
+  }
+}
+@media (max-height: 680px) {
+  [data-theme='kilim'] .rail-brand {
+    display: none;
+  }
+}

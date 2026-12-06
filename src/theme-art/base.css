@@ -1,0 +1,289 @@
+/*
+ * Shared theme framework. Each theme file sets these custom properties (and adds
+ * its own art); every rule here stays at low specificity via :where() so a theme's
+ * own [data-theme] rules always win.
+ */
+
+/* ---------- Banner ---------- */
+:where(.muse-app) .chat-banner {
+  height: var(--b-h, 252px);
+  background: var(--b-art, none), var(--banner-bg);
+  background-size: var(--b-art-size, cover);
+  background-position: var(--b-art-pos, center);
+  background-repeat: var(--b-art-repeat, no-repeat);
+  border-radius: var(--b-radius, 0);
+  margin: var(--b-margin, 0);
+}
+:where(.muse-app) .banner-sky {
+  display: var(--sky, block);
+}
+:where(.muse-app) .banner-front {
+  display: var(--wave, block);
+}
+:where(.muse-app) .banner-portrait {
+  width: var(--pt-size, 220px);
+  height: var(--pt-size, 220px);
+  margin: var(--pt-margin, 0 0 -18px);
+  padding: var(--pt-pad, 0);
+  background: var(--pt-bg, var(--bg));
+  box-shadow: var(--pt-ring, none);
+  border-radius: var(--pt-radius, 50%);
+  align-self: var(--pt-align, end);
+}
+:where(.muse-app) .banner-disc {
+  border-radius: var(--pt-radius, 50%);
+  background: var(--pt-disc, var(--disc));
+}
+:where(.muse-app) .banner-title {
+  text-align: var(--title-align, left);
+  align-self: var(--title-v, auto);
+}
+:where(.muse-app) .banner-name {
+  font-family: var(--title-font, var(--font-display));
+  font-size: var(--title-size, clamp(38px, 4.4vw, 60px));
+  font-style: var(--title-style, italic);
+  font-weight: var(--title-weight, 900);
+  letter-spacing: var(--title-track, -0.02em);
+  text-transform: var(--title-case, none);
+  line-height: var(--title-lh, 1);
+  color: var(--title-color, var(--banner-ink));
+  transform: var(--title-transform, none);
+}
+:where(.muse-app) .banner-presence {
+  font-family: var(--tag-font, inherit);
+  font-size: var(--tag-size, 14px);
+  font-style: var(--tag-style, normal);
+  letter-spacing: var(--tag-track, normal);
+  text-transform: var(--tag-case, none);
+  justify-content: var(--tag-justify, flex-start);
+}
+:where(.muse-app) .banner-tools {
+  justify-content: var(--tag-justify, flex-start);
+}
+:where(.muse-app) .banner-tools button {
+  border-radius: var(--chip-radius, 999px);
+  font-family: var(--chip-font, inherit);
+}
+:where(.muse-app) .banner-call {
+  width: var(--call-size, 116px);
+  height: var(--call-size, 116px);
+  border-radius: var(--call-radius, 50%);
+  font-family: var(--call-font, var(--font-body));
+  font-size: var(--call-fs, 17px);
+  font-style: var(--call-style, normal);
+  font-weight: var(--call-weight, 800);
+  text-transform: var(--call-case, none);
+  outline: var(--call-outline, 2px solid var(--call-ring));
+  outline-offset: var(--call-outline-off, 6px);
+  box-shadow: var(--call-shadow, 0 10px 24px rgba(0, 0, 0, 0.32));
+  align-self: var(--call-align, center);
+  margin: var(--call-margin, 8px 0 0);
+}
+
+/* ---------- Rail ---------- */
+:where(.muse-app) .rail-brand {
+  display: var(--brand, none);
+  flex-direction: column;
+  align-items: var(--brand-align, flex-start);
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 4px 10px 14px;
+  text-align: var(--brand-text-align, left);
+}
+:where(.muse-app) .rail-brand-mark {
+  display: none;
+}
+:where(.muse-app) .rail-brand-name {
+  font-family: var(--brand-font, var(--title-font, var(--font-display)));
+  font-size: var(--brand-size, 26px);
+  font-style: var(--brand-style, normal);
+  font-weight: var(--brand-weight, 800);
+  letter-spacing: var(--brand-track, 0);
+  text-transform: var(--brand-case, none);
+  line-height: 1.05;
+  color: var(--rail-ink);
+}
+:where(.muse-app) .rail-brand-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rail-muted);
+}
+:where(.muse-app) .muse-rail--narrow .rail-brand {
+  display: none;
+}
+:where(.muse-app) .rail-btn-label {
+  font-family: var(--rail-font, inherit);
+  font-size: var(--rail-fs, 14.5px);
+  font-style: var(--rail-style, normal);
+  font-weight: var(--rail-weight, 600);
+  text-transform: var(--rail-case, none);
+  letter-spacing: var(--rail-track, normal);
+}
+:where(.muse-app) .rail-btn--active,
+:where(.muse-app) .rail-btn--active:hover {
+  border-radius: var(--tab-radius, 12px);
+  clip-path: var(--tab-clip, none);
+  background: var(--tab-bg, var(--rail-active-bg));
+  color: var(--tab-ink, var(--rail-active-ink));
+  box-shadow: var(--tab-shadow, none);
+}
+
+/* ---------- Chat sheet ---------- */
+:where(.muse-app) .muse-chat-col {
+  background: var(--col-bg, var(--bg));
+}
+:where(.muse-app) .muse-stream {
+  background: var(--card-bg, transparent);
+  margin: var(--card-margin, 0);
+  border-radius: var(--card-radius-top, 0);
+  border: var(--card-border, none);
+  border-bottom: none;
+}
+:where(.muse-app) .muse-composer-wrap {
+  background: var(--card-bg, transparent);
+  margin: var(--card-margin-bottom, 0);
+  border-radius: var(--card-radius-bottom, 0);
+  border: var(--card-border, none);
+  border-top: none;
+}
+:where(.muse-app) .msg-author {
+  font-family: var(--author-font, inherit);
+  font-size: var(--author-size, 15px);
+  font-style: var(--author-style, normal);
+  text-transform: var(--author-case, none);
+}
+:where(.muse-app) .msg-row--assistant .msg-author {
+  color: var(--author-ai, var(--text));
+}
+:where(.muse-app) .msg-card {
+  font-family: var(--msg-font, inherit);
+  font-size: var(--msg-size, 15px);
+}
+:where(.muse-app) .muse-composer-pill {
+  border-radius: var(--comp-radius, 999px);
+  background: var(--comp-bg, var(--surface));
+  border: var(--comp-border, 1.5px solid var(--sheet-line));
+}
+:where(.muse-app) .composer-send-btn {
+  background: var(--send-bg, var(--accent-terra));
+  color: var(--send-ink, var(--rail-active-ink));
+}
+
+/* ---------- Side-column layout: portrait card beside the chat ---------- */
+:where(.muse-app[data-layout='side-left'], .muse-app[data-layout='side-right']) .muse-chat-col {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+:where(.muse-app[data-layout='side-left']) .muse-chat-col {
+  grid-template-columns: var(--side-w, 300px) minmax(0, 1fr);
+}
+:where(.muse-app[data-layout='side-right']) .muse-chat-col {
+  grid-template-columns: minmax(0, 1fr) var(--side-w, 300px);
+}
+:where(.muse-app[data-layout^='side']) .chat-banner {
+  grid-row: 1 / -1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: var(--side-justify, flex-start);
+  gap: 14px;
+  padding: var(--side-pad, 30px 22px 26px);
+  overflow: hidden auto;
+}
+:where(.muse-app[data-layout='side-left']) .chat-banner {
+  grid-column: 1;
+}
+:where(.muse-app[data-layout='side-right']) .chat-banner {
+  grid-column: 2;
+}
+:where(.muse-app[data-layout^='side']) .approval-strip {
+  grid-row: 1;
+}
+:where(.muse-app[data-layout^='side']) .muse-stream {
+  grid-row: 2;
+  min-height: 0;
+}
+:where(.muse-app[data-layout^='side']) .muse-composer-wrap {
+  grid-row: 3;
+}
+:where(.muse-app[data-layout='side-left']) :is(.approval-strip, .muse-stream, .muse-composer-wrap) {
+  grid-column: 2;
+}
+:where(.muse-app[data-layout='side-right']) :is(.approval-strip, .muse-stream, .muse-composer-wrap) {
+  grid-column: 1;
+}
+:where(.muse-app[data-layout^='side']) .banner-portrait {
+  width: var(--pt-size, 210px);
+  height: var(--pt-size, 210px);
+  margin: var(--pt-margin, 0);
+  align-self: center;
+}
+:where(.muse-app[data-layout^='side']) .banner-title {
+  padding: 0;
+  text-align: center;
+}
+:where(.muse-app[data-layout^='side']) .banner-name {
+  font-size: var(--title-size, 44px);
+}
+:where(.muse-app[data-layout^='side']) .banner-presence,
+:where(.muse-app[data-layout^='side']) .banner-tools {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+:where(.muse-app[data-layout^='side']) .banner-call {
+  align-self: center;
+  margin: var(--call-margin, 6px 0 0);
+}
+:where(.muse-app[data-layout^='side']) .chat-banner {
+  position: relative;
+}
+/* The side card clips overflow, so the menu spans the card instead of poking out of it */
+.muse-app[data-layout^='side'] .chats-popover {
+  left: 16px;
+  right: 16px;
+  width: auto;
+  top: auto;
+}
+/* Side layouts have no wave art unless a theme brings its own */
+:where(.muse-app[data-layout^='side']) :is(.banner-sky, .banner-front) {
+  display: none;
+}
+
+/* ---------- Narrow chat column (a side pane is open): shrink the banner so nothing overlaps ---------- */
+.muse-app .muse-chat-col {
+  container-type: inline-size;
+  container-name: chatcol;
+}
+@container chatcol (max-width: 980px) {
+  .muse-app .chat-banner {
+    --pt-size: 210px;
+    --pt-margin: 0 0 -24px;
+    --call-size: 92px;
+    --title-size: 46px;
+    gap: 14px;
+  }
+  .muse-app .banner-tools {
+    flex-wrap: wrap;
+  }
+  .muse-app .banner-call {
+    flex: none;
+  }
+  .muse-app .banner-title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}
+@container chatcol (max-width: 760px) {
+  .muse-app .chat-banner {
+    --pt-size: 170px;
+    --pt-margin: 0 0 -16px;
+    --call-size: 78px;
+    --call-fs: 14px;
+    --title-size: 38px;
+    --tag-track: 0.18em;
+  }
+}

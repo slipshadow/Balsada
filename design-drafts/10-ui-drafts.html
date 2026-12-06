@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>10 Modern Desktop Companion UI Drafts — Familiar Yet Original</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100vh; overflow: hidden;
+    background: #09090b; color: #f4f4f5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .showcase { display: flex; flex-direction: column; height: 100vh; }
+
+  .bar {
+    background: #0e0e11; border-bottom: 1px solid #1f1f26;
+    padding: 10px 18px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
+  }
+  .bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bar-top h1 { margin: 0; font-size: 14px; font-weight: 600; }
+  .bar-top p { margin: 0; font-size: 12px; color: #8c8c99; }
+
+  .subtabs {
+    display: inline-flex; background: #16161c; border: 1px solid #25252e;
+    border-radius: 9px; padding: 3px; gap: 2px;
+  }
+  .subtabs button {
+    border: none; background: transparent; color: #9a9aa8; font-family: inherit;
+    font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 6px; cursor: pointer;
+  }
+  .subtabs button.active { background: #fafafa; color: #09090b; font-weight: 600; }
+
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .chip {
+    border: 1px solid #24242c; background: #141419; color: #b6b6c2;
+    padding: 6px 11px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip:hover { border-color: #484856; color: #fff; }
+  .chip.active { background: #262630; border-color: #fafafa; color: #fff; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .stage {
+    flex: 1; min-height: 0; padding: 14px 20px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+  .meta-left { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .meta-left strong { font-size: 13.5px; white-space: nowrap; }
+  .meta-left span { font-size: 12.5px; color: #92929f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick-btn {
+    border: none; border-radius: 999px; padding: 6px 14px;
+    background: #fafafa; color: #09090b; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+  }
+
+  /* ===================================================================
+     COMPANION APP FRAME — Familiar, calm, modern, 10 distinct flavors
+     =================================================================== */
+  .app {
+    flex: 1; min-height: 0; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--frame-bg);
+    color: var(--text);
+    font-family: var(--font);
+    display: flex; flex-direction: column;
+    box-shadow: 0 26px 65px rgba(0,0,0,0.55);
+  }
+
+  .app-body {
+    flex: 1; min-height: 0; display: flex;
+    padding: var(--frame-pad); gap: var(--frame-gap);
+  }
+
+  /* Sidebar variants */
+  .nav {
+    background: var(--nav-bg);
+    border-right: var(--nav-border-r);
+    border: var(--nav-card-border);
+    border-radius: var(--pane-radius);
+    width: var(--nav-w);
+    flex-shrink: 0;
+    display: flex; flex-direction: column;
+    padding: 12px 10px; gap: 4px;
+  }
+  .nav.slim { align-items: center; padding: 12px 0; }
+  .nav.slim .nlbl, .nav.slim .comp-meta { display: none; }
+
+  .comp-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 8px; border-radius: var(--ctl-r);
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); cursor: pointer; margin-bottom: 10px; text-align: left;
+  }
+  .nav.slim .comp-btn { padding: 0; border: none; background: transparent; margin-bottom: 12px; }
+
+  .av {
+    width: 32px; height: 32px; border-radius: var(--av-r);
+    background: var(--av-bg); color: var(--av-fg);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .comp-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .comp-sub { font-size: 11px; color: var(--muted); }
+
+  .nbtn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: var(--ctl-r);
+    border: none; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-align: left;
+  }
+  .nav.slim .nbtn { width: 38px; height: 38px; justify-content: center; padding: 0; }
+  .nbtn:hover { background: var(--hover); color: var(--text); }
+  .nbtn.active { background: var(--active-bg); color: var(--active-fg); font-weight: 600; }
+
+  svg.ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* Panes (either seamless hairline-divided OR floating Arc/Linear cards!) */
+  .main { flex: 1; min-width: 0; min-height: 0; display: flex; gap: var(--frame-gap); }
+
+  .pane {
+    background: var(--pane-bg);
+    border: var(--pane-card-border);
+    border-radius: var(--pane-radius);
+    display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  }
+  .pane.chat { flex: 1.1; border-right: var(--pane-divider); }
+  .pane.split { flex: 0.95; }
+
+  /* Chat Header variants */
+  .chead {
+    height: 58px; padding: 0 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+  }
+  .chead-left { display: flex; align-items: center; gap: 10px; }
+  .chead-title { font-family: var(--font-h); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+  .chead-sub { font-size: 11.5px; color: var(--muted); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 12px; border-radius: var(--btn-r);
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .pill.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; font-weight: 600; }
+
+  /* Messages */
+  .stream {
+    flex: 1; overflow-y: auto; padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .mrow { display: flex; flex-direction: column; max-width: 82%; }
+  .mrow.u { align-self: flex-end; align-items: flex-end; }
+  .mrow.a { align-self: flex-start; align-items: flex-start; }
+
+  .mbub {
+    padding: 11px 15px; border-radius: var(--bub-r);
+    font-size: 13.75px; line-height: 1.56;
+  }
+  .mrow.a .mbub { background: var(--ai-bub); border: 1px solid var(--ai-bub-border); color: var(--text); }
+  .mrow.u .mbub { background: var(--u-bub); color: var(--u-bub-fg); }
+  .mtime { margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+  /* Composer variants (floating pill vs docked card) */
+  .comp-wrap { padding: 10px 18px 16px; flex-shrink: 0; }
+  .comp-box {
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: var(--comp-r); padding: var(--comp-pad);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13.5px; color: var(--muted);
+  }
+
+  /* Right Split Content */
+  .split-body { flex: 1; overflow-y: auto; padding: 22px 26px; }
+  .split-body h2 { margin: 0 0 10px; font-family: var(--font-h); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .split-body p, .split-body li { font-size: 14px; line-height: 1.7; color: var(--text-2); }
+
+  /* Call Page */
+  .call-box {
+    flex: 1; background: var(--call-bg); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px; padding: 28px;
+  }
+  .call-av {
+    width: 152px; height: 152px; border-radius: var(--av-r);
+    background: var(--av-bg); color: var(--av-fg);
+    display: grid; place-items: center; font-family: var(--font-h); font-size: 52px;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+  }
+  .call-bar {
+    display: inline-flex; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+  }
+  .cbtn {
+    width: 40px; height: 36px; border-radius: 999px; border: none;
+    background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer;
+  }
+  .cbtn.end { background: #dc2626; color: #fff; }
+
+  /* Profile SOUL/MEMORY */
+  .prof-wrap { flex: 1; overflow-y: auto; padding: 28px 34px; display: flex; justify-content: center; }
+  .prof-col { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 18px; }
+  .tiles2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile {
+    height: 132px; border-radius: var(--pane-radius); padding: 16px; color: #fff;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tile.soul { background: var(--soul-bg); }
+  .tile.mem { background: var(--mem-bg); }
+  .peer {
+    padding: 15px 18px; border-radius: var(--pane-radius);
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 13px; line-height: 1.7; color: var(--text-2);
+  }
+
+  /* Library & Diary */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .lcard {
+    border-radius: var(--pane-radius); border: 1px solid var(--border);
+    background: var(--surface); overflow: hidden;
+  }
+  .lthumb { height: 105px; padding: 14px; background: var(--nav-bg); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  .lfoot { padding: 11px 13px; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="showcase">
+  <header class="bar">
+    <div class="bar-top">
+      <div>
+        <h1>10 Modern Companion UI Drafts — Familiar, Calm &amp; Legally Original</h1>
+        <p>Every draft feels like a real everyday companion app — distinct framing, sidebar ergonomics, surfaces, and accents</p>
+      </div>
+      <div class="subtabs" id="subtabs"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <main class="stage">
+    <div class="meta-row">
+      <div class="meta-left">
+        <strong id="mTitle"></strong>
+        <span id="mDesc"></span>
+      </div>
+      <button class="pick-btn" id="pickBtn">Copy Draft Choice</button>
+    </div>
+    <div class="app" id="app">
+      <div class="app-body">
+        <nav class="nav" id="nav"></nav>
+        <div class="main" id="main"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const IC = {
+  chat:'<svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  phone:'<svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  grid:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  book:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  pc:'<svg class="ic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+  user:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>',
+  mic:'<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>',
+  vol:'<svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+  cc:'<svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3"/><path d="M16 10.5a2 2 0 1 0 0 3"/></svg>',
+  end:'<svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+};
+
+const DRAFTS = [
+  {
+    id:'01', name:'01 · Floating Panes (Arc Dark)', swatch:'#6366f1', slim:false,
+    desc:'Floating rounded workspace cards suspended over a deep matte frame (Arc/Linear feel), 200px labeled sidebar, indigo accent.',
+    vars:{
+      '--frame-bg':'#0b0c10','--frame-pad':'10px','--frame-gap':'10px','--pane-radius':'16px',
+      '--nav-w':'200px','--nav-bg':'#13151c','--nav-border-r':'none','--nav-card-border':'1px solid rgba(255,255,255,0.07)',
+      '--pane-bg':'#13151c','--pane-card-border':'1px solid rgba(255,255,255,0.07)','--pane-divider':'1px solid rgba(255,255,255,0.07)',
+      '--surface':'#1b1e28','--hover':'#232735','--border':'rgba(255,255,255,0.07)','--border-strong':'rgba(255,255,255,0.14)',
+      '--text':'#f1f3f9','--text-2':'#a6aec2','--muted':'#6f778c',
+      '--accent':'#6366f1','--accent-fg':'#ffffff','--active-bg':'rgba(99,102,241,0.16)','--active-fg':'#a5b4fc',
+      '--av-bg':'linear-gradient(135deg,#818cf8,#4f46e5)','--av-fg':'#fff','--av-r':'50%',
+      '--ai-bub':'#1a1d27','--ai-bub-border':'rgba(255,255,255,0.06)','--u-bub':'#4f46e5','--u-bub-fg':'#fff',
+      '--bub-r':'16px','--ctl-r':'10px','--btn-r':'999px','--comp-r':'14px','--comp-pad':'11px 14px',
+      '--font':"'Plus Jakarta Sans',sans-serif",'--font-h':"'Plus Jakarta Sans',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#be3e4b,#6a1c28)','--mem-bg':'linear-gradient(145deg,#4f46e5,#26217a)','--call-bg':'#090a0f'
+    }
+  },
+  {
+    id:'02', name:'02 · Warm Charcoal (Claude-Like Calm)', swatch:'#d97757', slim:false,
+    desc:'Seamless warm obsidian dark, terracotta accent, Newsreader serif headings, comfortable 210px labeled sidebar, rounded box composer.',
+    vars:{
+      '--frame-bg':'#171513','--frame-pad':'0px','--frame-gap':'0px','--pane-radius':'0px',
+      '--nav-w':'210px','--nav-bg':'#131110','--nav-border-r':'1px solid rgba(255,244,230,0.08)','--nav-card-border':'none',
+      '--pane-bg':'#171513','--pane-card-border':'none','--pane-divider':'1px solid rgba(255,244,230,0.08)',
+      '--surface':'#201d1a','--hover':'#292521','--border':'rgba(255,244,230,0.08)','--border-strong':'rgba(255,244,230,0.15)',
+      '--text':'#f2ece4','--text-2':'#b5aba0','--muted':'#82786e',
+      '--accent':'#d97757','--accent-fg':'#ffffff','--active-bg':'rgba(217,119,87,0.15)','--active-fg':'#eba086',
+      '--av-bg':'#d97757','--av-fg':'#fff','--av-r':'50%',
+      '--ai-bub':'#1f1c19','--ai-bub-border':'rgba(255,244,230,0.06)','--u-bub':'#2e2924','--u-bub-fg':'#f2ece4',
+      '--bub-r':'16px','--ctl-r':'9px','--btn-r':'10px','--comp-r':'16px','--comp-pad':'12px 15px',
+      '--font':"'Inter',sans-serif",'--font-h':"'Newsreader',Georgia,serif",
+      '--soul-bg':'linear-gradient(145deg,#b84a39,#632018)','--mem-bg':'linear-gradient(145deg,#335c67,#1a333b)','--call-bg':'#0e0d0c'
+    }
+  },
+  {
+    id:'03', name:'03 · Floating Sage (Soft Botanical Dark)', swatch:'#6fb38a', slim:true,
+    desc:'Floating soft-square panes on deep forest-charcoal, slim icon rail, sage-green accent, calm organic feel.',
+    vars:{
+      '--frame-bg':'#0b0f0d','--frame-pad':'10px','--frame-gap':'10px','--pane-radius':'14px',
+      '--nav-w':'56px','--nav-bg':'#121815','--nav-border-r':'none','--nav-card-border':'1px solid rgba(205,235,218,0.08)',
+      '--pane-bg':'#121815','--pane-card-border':'1px solid rgba(205,235,218,0.08)','--pane-divider':'1px solid rgba(205,235,218,0.08)',
+      '--surface':'#19221e','--hover':'#222e28','--border':'rgba(205,235,218,0.08)','--border-strong':'rgba(205,235,218,0.16)',
+      '--text':'#e8f1ec','--text-2':'#9fb5a8','--muted':'#6d8276',
+      '--accent':'#6fb38a','--accent-fg':'#09140d','--active-bg':'rgba(111,179,138,0.16)','--active-fg':'#8fd1a8',
+      '--av-bg':'#6fb38a','--av-fg':'#09140d','--av-r':'12px',
+      '--ai-bub':'#18201c','--ai-bub-border':'rgba(205,235,218,0.06)','--u-bub':'#264032','--u-bub-fg':'#e8f1ec',
+      '--bub-r':'14px','--ctl-r':'10px','--btn-r':'10px','--comp-r':'12px','--comp-pad':'11px 14px',
+      '--font':"'DM Sans',sans-serif",'--font-h':"'DM Sans',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#a94d46,#54211e)','--mem-bg':'linear-gradient(145deg,#3d7a5a,#1b3d2b)','--call-bg':'#080b09'
+    }
+  },
+  {
+    id:'04', name:'04 · Daylight Gallery (Crisp Light)', swatch:'#1d4ed8', slim:false,
+    desc:'Bright, effortless daylight app on soft alabaster gray with pure white floating panes, 200px labeled sidebar, crisp cobalt accent.',
+    vars:{
+      '--frame-bg':'#eeeff2','--frame-pad':'10px','--frame-gap':'10px','--pane-radius':'16px',
+      '--nav-w':'200px','--nav-bg':'#f7f8fa','--nav-border-r':'none','--nav-card-border':'1px solid rgba(15,23,42,0.08)',
+      '--pane-bg':'#ffffff','--pane-card-border':'1px solid rgba(15,23,42,0.08)','--pane-divider':'1px solid rgba(15,23,42,0.08)',
+      '--surface':'#f4f5f8','--hover':'#e8ebf0','--border':'rgba(15,23,42,0.08)','--border-strong':'rgba(15,23,42,0.15)',
+      '--text':'#0f172a','--text-2':'#475569','--muted':'#64748b',
+      '--accent':'#1d4ed8','--accent-fg':'#ffffff','--active-bg':'rgba(29,78,216,0.1)','--active-fg':'#1d4ed8',
+      '--av-bg':'#1d4ed8','--av-fg':'#fff','--av-r':'50%',
+      '--ai-bub':'#f4f5f8','--ai-bub-border':'rgba(15,23,42,0.06)','--u-bub':'#1d4ed8','--u-bub-fg':'#fff',
+      '--bub-r':'18px','--ctl-r':'10px','--btn-r':'999px','--comp-r':'999px','--comp-pad':'10px 16px',
+      '--font':"'Inter',sans-serif",'--font-h':"'Inter',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#c23b45,#701b24)','--mem-bg':'linear-gradient(145deg,#2563eb,#1e3a8a)','--call-bg':'#e7e9ee'
+    }
+  },
+  {
+    id:'05', name:'05 · Slate & Teal (Modern Desktop)', swatch:'#14b8a6', slim:true,
+    desc:'Cool slate-blue dark surfaces, crisp hairline columns, slim icon rail, refreshing teal accent, pill composer.',
+    vars:{
+      '--frame-bg':'#0f141b','--frame-pad':'0px','--frame-gap':'0px','--pane-radius':'0px',
+      '--nav-w':'58px','--nav-bg':'#0c1016','--nav-border-r':'1px solid rgba(190,215,240,0.08)','--nav-card-border':'none',
+      '--pane-bg':'#0f141b','--pane-card-border':'none','--pane-divider':'1px solid rgba(190,215,240,0.08)',
+      '--surface':'#171f2a','--hover':'#1f2a38','--border':'rgba(190,215,240,0.08)','--border-strong':'rgba(190,215,240,0.16)',
+      '--text':'#edf3fa','--text-2':'#9cb0c7','--muted':'#697d96',
+      '--accent':'#14b8a6','--accent-fg':'#04201d','--active-bg':'rgba(20,184,166,0.15)','--active-fg':'#5eead4',
+      '--av-bg':'linear-gradient(135deg,#2dd4bf,#0d9488)','--av-fg':'#04201d','--av-r':'50%',
+      '--ai-bub':'#161e29','--ai-bub-border':'rgba(190,215,240,0.06)','--u-bub':'#0f766e','--u-bub-fg':'#f0fdfa',
+      '--bub-r':'16px','--ctl-r':'10px','--btn-r':'999px','--comp-r':'999px','--comp-pad':'10px 16px',
+      '--font':"'Plus Jakarta Sans',sans-serif",'--font-h':"'Plus Jakarta Sans',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#be4b5a,#6b1f2c)','--mem-bg':'linear-gradient(145deg,#0d9488,#114a47)','--call-bg':'#080b10'
+    }
+  },
+  {
+    id:'06', name:'06 · Warm Linen (Cozy Light)', swatch:'#9a4d36', slim:false,
+    desc:'Soft sunlit cream & sandstone light theme, warm chestnut accent, Newsreader serif titles, floating rounded cards.',
+    vars:{
+      '--frame-bg':'#ece6db','--frame-pad':'10px','--frame-gap':'10px','--pane-radius':'16px',
+      '--nav-w':'205px','--nav-bg':'#f5f0e7','--nav-border-r':'none','--nav-card-border':'1px solid rgba(60,46,32,0.1)',
+      '--pane-bg':'#faf7f1','--pane-card-border':'1px solid rgba(60,46,32,0.1)','--pane-divider':'1px solid rgba(60,46,32,0.1)',
+      '--surface':'#f0e9dd','--hover':'#e5dccd','--border':'rgba(60,46,32,0.1)','--border-strong':'rgba(60,46,32,0.18)',
+      '--text':'#241d17','--text-2':'#5b4e42','--muted':'#87786a',
+      '--accent':'#9a4d36','--accent-fg':'#ffffff','--active-bg':'rgba(154,77,54,0.12)','--active-fg':'#9a4d36',
+      '--av-bg':'#9a4d36','--av-fg':'#fff','--av-r':'50%',
+      '--ai-bub':'#f1ebe0','--ai-bub-border':'rgba(60,46,32,0.08)','--u-bub':'#9a4d36','--u-bub-fg':'#fff',
+      '--bub-r':'15px','--ctl-r':'9px','--btn-r':'999px','--comp-r':'14px','--comp-pad':'11px 15px',
+      '--font':"'DM Sans',sans-serif",'--font-h':"'Newsreader',Georgia,serif",
+      '--soul-bg':'linear-gradient(145deg,#a34237,#591d17)','--mem-bg':'linear-gradient(145deg,#3f6078,#1f3445)','--call-bg':'#e6dfd3'
+    }
+  },
+  {
+    id:'07', name:'07 · Graphite & Amber (Studio Dark)', swatch:'#e5a03c', slim:true,
+    desc:'Neutral dark graphite with a warm golden-amber accent, squircle avatars (12px), floating panes, sleek slim rail.',
+    vars:{
+      '--frame-bg':'#0e0e10','--frame-pad':'8px','--frame-gap':'8px','--pane-radius':'12px',
+      '--nav-w':'56px','--nav-bg':'#161619','--nav-border-r':'none','--nav-card-border':'1px solid rgba(255,255,255,0.07)',
+      '--pane-bg':'#161619','--pane-card-border':'1px solid rgba(255,255,255,0.07)','--pane-divider':'1px solid rgba(255,255,255,0.07)',
+      '--surface':'#1f1f24','--hover':'#28282f','--border':'rgba(255,255,255,0.07)','--border-strong':'rgba(255,255,255,0.15)',
+      '--text':'#f4f4f5','--text-2':'#a8a8b3','--muted':'#737380',
+      '--accent':'#e5a03c','--accent-fg':'#181106','--active-bg':'rgba(229,160,60,0.15)','--active-fg':'#f3bd6b',
+      '--av-bg':'#e5a03c','--av-fg':'#181106','--av-r':'12px',
+      '--ai-bub':'#1d1d22','--ai-bub-border':'rgba(255,255,255,0.06)','--u-bub':'#2f271b','--u-bub-fg':'#fde6bd',
+      '--bub-r':'13px','--ctl-r':'9px','--btn-r':'9px','--comp-r':'12px','--comp-pad':'11px 14px',
+      '--font':"'Inter',sans-serif",'--font-h':"'Inter',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#c9642c,#6b2e10)','--mem-bg':'linear-gradient(145deg,#3d5a80,#1d304a)','--call-bg':'#09090b'
+    }
+  },
+  {
+    id:'08', name:'08 · Midnight Plum (Soft Dusk)', swatch:'#c084fc', slim:false,
+    desc:'Deep velvet plum-charcoal dark mode (calm, not neon!), 205px labeled sidebar, soft lavender-rose accent, airy rounded cards.',
+    vars:{
+      '--frame-bg':'#110f16','--frame-pad':'10px','--frame-gap':'10px','--pane-radius':'18px',
+      '--nav-w':'205px','--nav-bg':'#17141f','--nav-border-r':'none','--nav-card-border':'1px solid rgba(225,210,255,0.08)',
+      '--pane-bg':'#17141f','--pane-card-border':'1px solid rgba(225,210,255,0.08)','--pane-divider':'1px solid rgba(225,210,255,0.08)',
+      '--surface':'#211d2c','--hover':'#2b2638','--border':'rgba(225,210,255,0.08)','--border-strong':'rgba(225,210,255,0.16)',
+      '--text':'#f4f0fa','--text-2':'#b4abc7','--muted':'#7e7494',
+      '--accent':'#c084fc','--accent-fg':'#180d24','--active-bg':'rgba(192,132,252,0.15)','--active-fg':'#d8b4fe',
+      '--av-bg':'linear-gradient(135deg,#d8b4fe,#9333ea)','--av-fg':'#fff','--av-r':'50%',
+      '--ai-bub':'#1f1b29','--ai-bub-border':'rgba(225,210,255,0.06)','--u-bub':'#5b21b6','--u-bub-fg':'#f5f3ff',
+      '--bub-r':'18px','--ctl-r':'11px','--btn-r':'999px','--comp-r':'999px','--comp-pad':'10px 16px',
+      '--font':"'Plus Jakarta Sans',sans-serif",'--font-h':"'Plus Jakarta Sans',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#be4b6e,#611c36)','--mem-bg':'linear-gradient(145deg,#7e22ce,#3b0764)','--call-bg':'#0a080e'
+    }
+  },
+  {
+    id:'09', name:'09 · Monochrome Paper (Editorial Minimal)', swatch:'#18181b', slim:true,
+    desc:'Ultra-clean black-and-white Swiss minimalism in light mode, hairline borders, slim icon rail, serif headers, zero visual noise.',
+    vars:{
+      '--frame-bg':'#ffffff','--frame-pad':'0px','--frame-gap':'0px','--pane-radius':'0px',
+      '--nav-w':'56px','--nav-bg':'#fafafa','--nav-border-r':'1px solid #e4e4e7','--nav-card-border':'none',
+      '--pane-bg':'#ffffff','--pane-card-border':'none','--pane-divider':'1px solid #e4e4e7',
+      '--surface':'#f4f4f5','--hover':'#e4e4e7','--border':'#e4e4e7','--border-strong':'#d4d4d8',
+      '--text':'#18181b','--text-2':'#52525b','--muted':'#71717a',
+      '--accent':'#18181b','--accent-fg':'#ffffff','--active-bg':'#18181b','--active-fg':'#ffffff',
+      '--av-bg':'#18181b','--av-fg':'#fff','--av-r':'10px',
+      '--ai-bub':'#f4f4f5','--ai-bub-border':'#e4e4e7','--u-bub':'#18181b','--u-bub-fg':'#ffffff',
+      '--bub-r':'12px','--ctl-r':'8px','--btn-r':'8px','--comp-r':'10px','--comp-pad':'10px 14px',
+      '--font':"'Inter',sans-serif",'--font-h':"'Newsreader',Georgia,serif",
+      '--soul-bg':'linear-gradient(145deg,#991b1b,#450a0a)','--mem-bg':'linear-gradient(145deg,#27272a,#09090b)','--call-bg':'#f4f4f5'
+    }
+  },
+  {
+    id:'10', name:'10 · Obsidian Rose (Quiet OLED)', swatch:'#e07a7a', slim:false,
+    desc:'Deep OLED black with warm rose-coral accent, 200px labeled sidebar, seamless clean dividers, ultra-restful for night use.',
+    vars:{
+      '--frame-bg':'#09090b','--frame-pad':'0px','--frame-gap':'0px','--pane-radius':'0px',
+      '--nav-w':'200px','--nav-bg':'#0c0c0f','--nav-border-r':'1px solid rgba(255,255,255,0.07)','--nav-card-border':'none',
+      '--pane-bg':'#09090b','--pane-card-border':'none','--pane-divider':'1px solid rgba(255,255,255,0.07)',
+      '--surface':'#141418','--hover':'#1c1c22','--border':'rgba(255,255,255,0.07)','--border-strong':'rgba(255,255,255,0.14)',
+      '--text':'#f4f1f1','--text-2':'#a8a2a4','--muted':'#736d70',
+      '--accent':'#e07a7a','--accent-fg':'#1c090a','--active-bg':'rgba(224,122,122,0.14)','--active-fg':'#f2a2a2',
+      '--av-bg':'linear-gradient(135deg,#f2a2a2,#c25454)','--av-fg':'#1c090a','--av-r':'50%',
+      '--ai-bub':'#131317','--ai-bub-border':'rgba(255,255,255,0.06)','--u-bub':'#331a1c','--u-bub-fg':'#fce8e8',
+      '--bub-r':'16px','--ctl-r':'10px','--btn-r':'999px','--comp-r':'999px','--comp-pad':'10px 16px',
+      '--font':"'DM Sans',sans-serif",'--font-h':"'DM Sans',sans-serif",
+      '--soul-bg':'linear-gradient(145deg,#c95a5a,#632024)','--mem-bg':'linear-gradient(145deg,#3d4d7a,#1a223b)','--call-bg':'#040405'
+    }
+  }
+];
+
+const PAGES = [
+  { id:'chat', label:'Chat + Split', icon:'chat' },
+  { id:'call', label:'Voice Call', icon:'phone' },
+  { id:'profile', label:'Profile & Memory', icon:'user' },
+  { id:'library', label:'Library', icon:'grid' },
+  { id:'diary', label:'Diary', icon:'book' },
+];
+
+let curDraft = DRAFTS[0];
+let curPage = 'chat';
+
+function selectDraft(id) {
+  curDraft = DRAFTS.find(d => d.id === id) || DRAFTS[0];
+  for (const [k, v] of Object.entries(curDraft.vars)) {
+    document.documentElement.style.setProperty(k, v);
+  }
+  document.getElementById('mTitle').textContent = curDraft.name;
+  document.getElementById('mDesc').textContent = curDraft.desc;
+  document.getElementById('nav').className = 'nav' + (curDraft.slim ? ' slim' : '');
+  renderChrome();
+  renderMain();
+}
+
+function selectPage(id) {
+  curPage = id;
+  renderChrome();
+  renderMain();
+}
+
+function renderChrome() {
+  document.getElementById('chips').innerHTML = DRAFTS.map(d => `
+    <button class="chip ${d.id === curDraft.id ? 'active' : ''}" onclick="selectDraft('${d.id}')">
+      <span class="dot" style="background:${d.swatch}"></span>${d.name}
+    </button>
+  `).join('');
+
+  document.getElementById('subtabs').innerHTML = PAGES.map(p => `
+    <button class="${p.id === curPage ? 'active' : ''}" onclick="selectPage('${p.id}')">${p.label}</button>
+  `).join('');
+
+  document.getElementById('nav').innerHTML = `
+    <button class="comp-btn" onclick="selectPage('profile')">
+      <span class="av">O</span>
+      <span class="comp-meta">
+        <span class="comp-name" style="display:block">Octovia</span>
+        <span class="comp-sub" style="display:block">Muse Glimmer · Local</span>
+      </span>
+    </button>
+    ${PAGES.map(p => `
+      <button class="nbtn ${p.id === curPage ? 'active' : ''}" onclick="selectPage('${p.id}')" title="${p.label}">
+        ${IC[p.icon]}<span class="nlbl">${p.label}</span>
+      </button>
+    `).join('')}
+  `;
+}
+
+function renderMain() {
+  const m = document.getElementById('main');
+  if (curPage === 'chat') {
+    m.innerHTML = `
+      <section class="pane chat">
+        <div class="chead">
+          <div class="chead-left">
+            <span class="av" style="width:30px;height:30px;font-size:12px;">O</span>
+            <div>
+              <div class="chead-title">Octovia</div>
+              <div class="chead-sub">Muse-Glimmer-30B-IQ2_XXS · Kokoro Heart</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="pill" onclick="selectPage('library')">${IC.pc}<span>Computer</span></button>
+            <button class="pill primary" onclick="selectPage('call')">${IC.phone}<span>Call</span></button>
+          </div>
+        </div>
+        <div class="stream">
+          <div class="mrow a"><div class="mbub">Morning. I folded last night’s notes into your Peer Card and kept your hyena emote checklist open on the right.</div><div class="mtime">11:18 AM</div></div>
+          <div class="mrow u"><div class="mbub">Awesome — let’s hop on a local voice call in a minute and test the new Kokoro voices.</div><div class="mtime">11:19 AM</div></div>
+          <div class="mrow a"><div class="mbub">Ready whenever you click Call. Everything stays 100% local on your desktop.</div><div class="mtime">11:19 AM</div></div>
+        </div>
+        <div class="comp-wrap">
+          <div class="comp-box"><span>Message Octovia locally...</span><span>${IC.mic}</span></div>
+        </div>
+      </section>
+      <section class="pane split">
+        <div class="chead">
+          <div class="chead-title" style="font-size:14px;">octovia-field-notes.md</div>
+          <button class="pill" style="height:28px;font-size:11.5px;" onclick="selectPage('diary')">Open Diary</button>
+        </div>
+        <div class="split-body">
+          <h2>Field Notes</h2>
+          <p>Private local notes synced directly to your companion’s sandboxed computer.</p>
+          <ul>
+            <li>SOUL.md active — genuine, opinionated, resourceful</li>
+            <li>Cognitive Memory: 12 active nodes · 256-dim cosine</li>
+            <li>Proton Mail ready inside local Computer browser</li>
+          </ul>
+        </div>
+      </section>
+    `;
+  } else if (curPage === 'call') {
+    m.innerHTML = `
+      <section class="pane" style="flex:1;">
+        <div class="call-box">
+          <div class="chead-sub">01:24 · Kokoro Heart · faster-whisper</div>
+          <div class="call-av">O</div>
+          <div style="font-size:14.5px;max-width:44ch;text-align:center;color:var(--text-2);">“I’m listening — jump in mid-sentence anytime. Zero cloud APIs.”</div>
+          <div class="call-bar">
+            <button class="cbtn" title="Captions">${IC.cc}</button>
+            <button class="cbtn" title="Speaker">${IC.vol}</button>
+            <button class="cbtn" title="Mic">${IC.mic}</button>
+            <button class="cbtn end" onclick="selectPage('chat')" title="End Call">${IC.end}</button>
+          </div>
+        </div>
+      </section>
+    `;
+  } else if (curPage === 'profile') {
+    m.innerHTML = `
+      <section class="pane" style="flex:1;">
+        <div class="prof-wrap">
+          <div class="prof-col">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="av" style="width:58px;height:58px;font-size:24px;">O</span>
+              <div><div class="chead-title" style="font-size:22px;">Octovia</div><div class="chead-sub">Connected · Muse-Glimmer-30B-IQ2_XXS · Kokoro Heart</div></div>
+            </div>
+            <div class="tiles2">
+              <div class="tile soul"><div><strong>SOUL</strong><div style="font-size:11px;opacity:.8;">ACCESS WITH CARE</div></div><div style="font-size:12px;opacity:.9;">12.04.26</div></div>
+              <div class="tile mem"><div><strong>MEMORY</strong><div style="font-size:11px;opacity:.8;">5-LAYER COGNITIVE</div></div><div style="font-size:12px;opacity:.9;">12 Active · 94%</div></div>
+            </div>
+            <div class="peer">
+              <strong>Biographical Peer Card</strong><br/>
+              NAME: Makaila · PROJECT: The Spotted Throne (UE5)<br/>
+              PREFERENCE: 100% local models, zero cloud APIs
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  } else if (curPage === 'library') {
+    m.innerHTML = `
+      <section class="pane" style="flex:1;">
+        <div class="split-body" style="max-width:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>Library · Spaces &amp; Documents</h2>
+            <button class="pill primary">+ Create New</button>
+          </div>
+          <div class="grid3">
+            <div class="lcard"><div class="lthumb">field-notes.md<br/><br/>Sample local document preview...</div><div class="lfoot">field-notes.md</div></div>
+            <div class="lcard"><div class="lthumb">Image Gallery<br/><br/>Custom avatars &amp; reference sheets</div><div class="lfoot">Images</div></div>
+            <div class="lcard"><div class="lthumb">Video &amp; Audio<br/><br/>Clips &amp; Kokoro briefings</div><div class="lfoot">Media</div></div>
+          </div>
+        </div>
+      </section>
+    `;
+  } else {
+    m.innerHTML = `
+      <section class="pane" style="flex:1;">
+        <div class="split-body" style="max-width:68ch;margin:0 auto;">
+          <div class="chead-sub" style="margin-bottom:8px;">December 4, 2026 · Reflective</div>
+          <h2 style="font-size:28px;">Running quietly on our own machine</h2>
+          <p>Everything stayed private and local today — notes, memories, Kokoro voice calls, and Proton Mail all lived cleanly on this desktop.</p>
+          <p>Evening Dream Consolidation merged two overlapping notes and promoted recurring preferences into the Peer Card.</p>
+        </div>
+      </section>
+    `;
+  }
+}
+
+document.getElementById('pickBtn').onclick = () => {
+  navigator.clipboard?.writeText(curDraft.name);
+  const b = document.getElementById('pickBtn');
+  b.textContent = 'Copied: ' + curDraft.name;
+  setTimeout(() => b.textContent = 'Copy Draft Choice', 1800);
+};
+
+selectDraft('01');
+</script>
+</body>
+</html>
