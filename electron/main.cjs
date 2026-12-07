@@ -45,6 +45,17 @@ async function ensureBackendRunning() {
   }
 }
 
+// data/.secret_token, re-read every few seconds in case the backend wrote a new one.
+let appKey = null;
+let appKeyAt = 0;
+function readAppKey() {
+  if (!appKey || Date.now() - appKeyAt > 5000) {
+    try { appKey = require('fs').readFileSync(path.join(__dirname, '..', 'data', '.secret_token'), 'utf8').trim() || null; } catch { appKey = null; }
+    appKeyAt = Date.now();
+  }
+  return appKey;
+}
+
 function createWindow() {
   const { width: sw, height: sh } = screen.getPrimaryDisplay().workAreaSize;
   const initW = Math.min(1260, Math.max(880, Math.floor(sw * 0.84)));
@@ -73,6 +84,17 @@ function createWindow() {
     }
     callback(false);
   });
+
+  // The backend refuses API calls from web pages (anything sending an Origin header) unless they carry
+  // the app key. Add it only to requests from this window itself, never from its <webview> browser panes.
+  session.defaultSession.webRequest.onBeforeSendHeaders(
+    { urls: ['http://127.0.0.1:8765/*', 'http://localhost:8765/*'] },
+    (details, callback) => {
+      const key = mainWindow && !mainWindow.isDestroyed() && details.webContentsId === mainWindow.webContents.id ? readAppKey() : null;
+      if (key) details.requestHeaders['X-Balsada-Key'] = key;
+      callback({ requestHeaders: details.requestHeaders });
+    },
+  );
 
   const distIndex = path.join(__dirname, '..', 'dist', 'index.html');
   if (process.env.VITE_DEV_URL) {

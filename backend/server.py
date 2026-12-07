@@ -11,9 +11,9 @@ if str(BACKEND_DIR) not in sys.path:
 import asyncio
 import re
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 import agent
@@ -863,6 +863,20 @@ def _require_app(token: Optional[str]) -> None:
     import hmac
     if not token or not hmac.compare_digest(token, _SECRET_TOKEN):
         raise HTTPException(status_code=403, detail="Secure store is only available inside the Balsada app.")
+
+
+@app.middleware("http")
+async def _web_page_guard(request: Request, call_next):
+    """CORS is open, so a web page open in any browser could otherwise call this local API and read chats
+    and memories. Browsers always send Origin on cross-origin fetches and form posts; the Balsada window
+    gets X-Balsada-Key added by Electron. Requests without Origin (local tools, <img>/<audio>) are allowed:
+    browsers don't let a page read those responses."""
+    import hmac
+    if request.method != "OPTIONS" and request.url.path.startswith("/api/") and request.headers.get("origin"):
+        key = request.headers.get("x-balsada-key") or ""
+        if not hmac.compare_digest(key.encode("utf-8", "replace"), _SECRET_TOKEN.encode()):
+            return JSONResponse({"detail": "The Balsada API only answers the Balsada app."}, status_code=403)
+    return await call_next(request)
 
 
 class SecretIn(BaseModel):
