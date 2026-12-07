@@ -37,6 +37,8 @@ Free and open source. Built with Electron, React and FastAPI.
 Smaller computers can skip the default model and use a smaller one: download one in **Settings → Local models**, or use Ollama or LM Studio. Pick it in the model drawer.
 
 ## Install and start
+There isn't a standalone Windows installer yet. This installs Balsada from the GitHub source ZIP and uses Node.js and Python to prepare the app on first run.
+
 1. Install **Node.js** (the LTS version) from [nodejs.org](https://nodejs.org).
 2. Install **Python 3.11 or newer** from [python.org](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
 3. Download Balsada: on this page click the green **Code** button → **Download ZIP**, then right-click the ZIP → **Extract All**. Or use `git clone https://github.com/slipshadow/Balsada.git`.
@@ -48,7 +50,7 @@ After that, double-click `Start-Balsada.bat` whenever you want to open Balsada.
 
 Prefer a terminal?
 ```powershell
-npm install
+npm ci
 python -m pip install -r backend\requirements.txt
 npm run build:web
 npm start
@@ -58,6 +60,7 @@ npm start
 - **"python is not recognized"** or **"npm is not recognized"**: Python or Node.js isn't installed or isn't on PATH. Reinstall it (tick "Add python.exe to PATH" for Python), then close and reopen the folder and try again.
 - **Windows protected your PC (SmartScreen)**: click **More info → Run anyway**. The `.bat` file is plain text, so you can open it in Notepad to see what it does.
 - **The window opens but says the backend isn't running**: wait a few seconds; Balsada restarts it automatically. If it keeps failing, look in `backend\backend.log` for the error.
+- **Port 8765 is already in use**: close Balsada or the other app using that port, then start Balsada again.
 - **Replies are very slow**: the default model is running on your processor. Pick a smaller model in **Settings → Local models**, or use a GPU with Vulkan support.
 - **Something else**: [open an issue](https://github.com/slipshadow/Balsada/issues) and include what you clicked, what happened, and the end of `backend\backend.log`.
 
