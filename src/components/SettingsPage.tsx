@@ -1665,6 +1665,11 @@ function HelpTab() {
       </Card>
       <Card title="About">
         <Row label="Balsada" hint="A local AI companion. Version 1.0.0." />
+        <Row label="Report a bug" hint="Open an issue on GitHub if something breaks or looks wrong.">
+          <button className="set-btn set-btn--ghost" onClick={() => openLink('https://github.com/slipshadow/Balsada/issues')}>
+            <ExternalLink size={14} /> Report a bug
+          </button>
+        </Row>
       </Card>
     </>
   );

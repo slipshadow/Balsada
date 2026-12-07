@@ -413,7 +413,13 @@ export const MemoryDrawer: React.FC<MemoryDrawerProps> = ({
                   >
                     <Pin size={13} />
                   </button>
-                  <button className="icon-btn" onClick={() => onDelete(m.id)} title="Delete memory">
+                  <button
+                    className="icon-btn"
+                    onClick={() => {
+                      if (window.confirm("Delete this memory? This can't be undone.")) onDelete(m.id);
+                    }}
+                    title="Delete memory"
+                  >
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -825,7 +831,19 @@ export const PersonaDrawer: React.FC<PersonaDrawerProps> = ({
             Save Persona
           </button>
           {personas.length > 1 && (
-            <button className="deny-btn" onClick={() => onDelete(draft.id)} title="Delete persona">
+            <button
+              className="deny-btn"
+              onClick={() => {
+                if (
+                  window.confirm(
+                    `Delete ${draft.name || 'this companion'}? Their memories, diary and chats are deleted for good. This can't be undone.`
+                  )
+                ) {
+                  onDelete(draft.id);
+                }
+              }}
+              title="Delete persona"
+            >
               <Trash2 size={14} />
             </button>
           )}

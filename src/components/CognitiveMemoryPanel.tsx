@@ -247,7 +247,13 @@ export const CognitiveMemoryPanel: React.FC<CognitiveMemoryPanelProps> = ({
                         >
                           <Pin size={12} />
                         </button>
-                        <button className="icon-btn" onClick={() => onDelete(m.id)} title="Forget">
+                        <button
+                          className="icon-btn"
+                          onClick={() => {
+                            if (window.confirm("Delete this memory? This can't be undone.")) onDelete(m.id);
+                          }}
+                          title="Forget"
+                        >
                           <Trash2 size={12} />
                         </button>
                       </div>

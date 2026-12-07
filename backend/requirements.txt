@@ -13,4 +13,4 @@ pyyaml>=6.0  # reads SKILL.md front matter
 # pyttsx3
 # kokoro-onnx
 
-anthropic  # optional: Claude as a cloud provider
+# anthropic  # optional: Claude as a cloud provider
