@@ -37,16 +37,26 @@ Free and open source. Built with Electron, React and FastAPI.
 Smaller computers can skip the default model and use a smaller one: download one in **Settings → Local models**, or use Ollama or LM Studio. Pick it in the model drawer.
 
 ## Install and start
-There isn't a standalone Windows installer yet. This installs Balsada from the GitHub source ZIP and uses Node.js and Python to prepare the app on first run.
 
+### Easiest: the one-click installer
+1. Go to the [latest release](https://github.com/slipshadow/Balsada/releases/latest) and, under **Assets**, download **`Balsada-Setup.bat`**.
+2. Double-click it. If Windows shows a blue "Windows protected your PC" box, click **More info → Run anyway** (the file is plain text; open it in Notepad to see what it does).
+3. Press **Enter** to start.
+
+The installer installs **Node.js** and **Python** for you if they're missing (Windows may ask for permission), downloads Balsada into `%LOCALAPPDATA%\Programs\Balsada`, installs its packages, adds **Balsada** to your Desktop and Start menu, and opens it. This takes a few minutes, mostly downloads.
+
+To update later, download and run the newest `Balsada-Setup.bat` again. Your chats, memories and settings in `data\` are kept.
+
+### Or install it yourself
 1. Install **Node.js** (the LTS version) from [nodejs.org](https://nodejs.org).
 2. Install **Python 3.11 or newer** from [python.org](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
-3. Download Balsada: on this page click the green **Code** button → **Download ZIP**, then right-click the ZIP → **Extract All**. Or use `git clone https://github.com/slipshadow/Balsada.git`.
+3. Download Balsada: from the [latest release](https://github.com/slipshadow/Balsada/releases/latest) download **Source code (zip)**, or on this page click the green **Code** button → **Download ZIP**. Right-click the ZIP → **Extract All**. Or use `git clone https://github.com/slipshadow/Balsada.git`.
 4. Open the folder and double-click **`Start-Balsada.bat`**.
 
-The first start takes a few minutes. A black window installs the app's packages and builds the app, then Balsada opens and downloads the default model (10.7 GB). A progress bar at the top shows the download. You can **Pause** and **Resume** it at any time, and it continues where it stopped, even after a restart. You can chat with Ollama, LM Studio or a cloud model while it downloads.
+### First start
+The first start takes a few minutes while the app's packages install and the app builds. Then Balsada opens and downloads the default model (10.7 GB). A progress bar at the top shows the download. You can **Pause** and **Resume** it at any time, and it continues where it stopped, even after a restart. You can chat with Ollama, LM Studio or a cloud model while it downloads.
 
-After that, double-click `Start-Balsada.bat` whenever you want to open Balsada.
+After that, open Balsada from its shortcut (installer) or by double-clicking `Start-Balsada.bat`.
 
 Prefer a terminal?
 ```powershell
