@@ -2,13 +2,17 @@
 
 **A cozy AI companion that lives on your desktop and runs on your own computer.**
 
-Balsada is a warm, imaginative chat and voice companion for local models. After the first download there are no accounts, no cloud APIs and no subscriptions, and your chats never leave your computer. It's made for conversation, journaling, ideas and company. It isn't a coding assistant.
+Balsada is a warm, imaginative chat and voice companion for local models. After the first download there are no accounts and no subscriptions, and by default your chats never leave your computer. Optional extras such as cloud models, web browsing and connectors only go online when you turn them on. See [PRIVACY.md](PRIVACY.md) for exactly what goes where. It's made for conversation, journaling, ideas and company. It isn't a coding assistant.
 
 Free and open source. Built with Electron, React and FastAPI.
 
 ## What it does
+- **No hidden corporate layers or silent overrides.** Everything lives locally in plain SQLite (`data/`). You own your personas, prompts, memories, diaries, and settings — no cloud relationship-scoring engines, no hidden grudge files, no surprise server-side personality resets.
+- **109 cozy themes.** Switch between 109 hand-crafted desktop looks instantly, from warm editorial banners to side-panel illustrated layouts.
 - **Talk out loud.** Press **Call** for a hands-free voice call. You can interrupt mid-sentence and it stops to listen. Speech recognition and voices run locally.
-- **Companions with personality.** Balsada, Maya and Octovia come ready to chat, each with its own voice and style. Make your own with the **+** button.
+- **Companions with personality.** Balsada, Maya and Octovia come ready to chat, each with its own voice and style. Make unlimited companions with the **+** button.
+- **Sandboxed Computer & real browser.** Let your companion browse the web, research topics, draft notes, and organize files in its own sandboxed desktop workspace — with clear permissions you control.
+- **Local image generation slot.** Connect your own local Flux / Forge / ComfyUI setup so your companion can generate images locally with zero cloud APIs.
 - **Avatars you can dress up.** A plushie, a stylized portrait, a hologram, a voice orb, or your own idle and talking pictures. Pick colours, ears, accessories and backdrops. Lips sync to speech at 60 FPS.
 - **Fits your screen your way.** Voice-only, side-by-side, or full-screen call, plus a phone-sized **Compact** mode and **Always on top**.
 - **It remembers.** Memories and diaries are stored in a local SQLite database in `data/`.

@@ -240,7 +240,7 @@ def _build_personalized_feed(persona_id: str) -> List[Dict[str, Any]]:
     """Builds a personalized Feed from what the companion has learned about the user (Peer Card, Memories, recent Chat, Goals)."""
     persona = db.get_persona(persona_id) or {"name": "Balsada"}
     pname = persona.get("name", "Balsada")
-    peer_card = memory_engine.get_peer_card(persona_id)
+    peer_card = memory_engine.list_peer_card(persona_id)
     memories = db.list_memories(persona_id)[:20]
     recent_msgs = [m for m in db.list_messages(persona_id, limit=24) if m.get("role") == "user"]
     tasks = db.list_tasks(persona_id)[:6]
@@ -337,7 +337,7 @@ async def refresh_personalized_feed(persona_id: str) -> Dict[str, Any]:
     """Refreshes the Feed and optionally adds 2 live web discovery sparks based on the user's top learned interests."""
     items = _build_personalized_feed(persona_id)
     if computer.agent_permissions()["web"] != "never":
-        peer_card = memory_engine.get_peer_card(persona_id)
+        peer_card = memory_engine.list_peer_card(persona_id)
         memories = db.list_memories(persona_id)
         seed_topic = ""
         if peer_card:

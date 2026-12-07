@@ -224,7 +224,7 @@ async def _run_autonomous_task(
         "lora_path": "",
     }
     memories = db.list_memories(persona_id)[:10]
-    peer_card = memory_engine.get_peer_card(persona_id)[:16]
+    peer_card = memory_engine.list_peer_card(persona_id)[:16]
     peer_summary = "\n".join(f"- {f['prefix']}: {f['fact']}" for f in peer_card) or "(No biographical notes yet)"
 
     steps: List[Dict[str, str]] = [
