@@ -6,6 +6,14 @@ Balsada is a warm, imaginative chat and voice companion for local models. After 
 
 Free and open source. Built with Electron, React and FastAPI.
 
+![Chatting with Balsada in the Orbit theme](docs/screenshots/real-1-chat-orbit.png)
+
+| | |
+|---|---|
+| ![The Dramatic Sneeze theme](docs/screenshots/real-4-chat-sneeze.png) | ![The diary](docs/screenshots/real-6-diary.png) |
+
+*Screenshots use a sample conversation.*
+
 ## What it does
 - **No hidden corporate layers or silent overrides.** Everything lives locally in plain SQLite (`data/`). You own your personas, prompts, memories, diaries, and settings — no cloud relationship-scoring engines, no hidden grudge files, no surprise server-side personality resets.
 - **109 cozy themes.** Switch between 109 hand-crafted desktop looks instantly, from warm editorial banners to side-panel illustrated layouts.
