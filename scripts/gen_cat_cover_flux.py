@@ -2,7 +2,7 @@
 Batch-generates all 48 Balsada cat-cover themes as true 1408x224 full-width shallow banners
 locally on the RTX 4050 GPU using Flux.2 Klein 4B (stable-diffusion.cpp Vulkan).
 
-Outputs: C:\\Users\\slips\\Downloads\\Codex\\Balsada-banner-screen-mockups\\cat-cover\\{num:02d}-{tid}.png
+Outputs: %BALSADA_ART_DIR%\\Balsada-banner-screen-mockups\\cat-cover\\{num:02d}-{tid}.png
 """
 import os
 import sys
@@ -15,11 +15,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import gen_covers
 
 SD_CLI = ROOT / "tools" / "sd-cpp-vk" / "sd-cli.exe"
-FLUX_MODEL = Path(r"C:\Users\slips\AppData\Local\hermes\models\flux-2-klein-4b-Q6_K.gguf")
+# Design-tool folders, only needed to rebuild the theme art. Override with environment variables.
+ART_DIR = Path(os.environ.get("BALSADA_ART_DIR") or Path.home() / "Downloads" / "Codex")
+FLUX_DIR = Path(os.environ.get("BALSADA_FLUX_DIR") or Path.home() / "AppData" / "Local" / "hermes" / "models")
+FLUX_MODEL = FLUX_DIR / 'flux-2-klein-4b-Q6_K.gguf'
 VAE_MODEL = ROOT / "tools" / "sd-cpp-vk" / "flux2-vae.safetensors"
-LLM_MODEL = Path(r"C:\Users\slips\AppData\Local\hermes\models\Qwen3VL-4B-Instruct-Q4_K_M.gguf")
+LLM_MODEL = FLUX_DIR / 'Qwen3VL-4B-Instruct-Q4_K_M.gguf'
 COVERS_DIR = ROOT / "src" / "theme-art" / "covers"
-OUT_DIR = Path(r"C:\Users\slips\Downloads\Codex\Balsada-banner-screen-mockups\cat-cover")
+OUT_DIR = ART_DIR / 'Balsada-banner-screen-mockups' / 'cat-cover'
 
 W, H = 1408, 224
 STEPS = 8

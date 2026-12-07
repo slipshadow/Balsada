@@ -12,8 +12,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-MOCKS = Path(r"C:\Users\slips\Downloads\Codex\Balsada-50-mockups")
-SHALLOW_LEGACY = Path(r"C:\Users\slips\Downloads\Codex\Balsada-banner-screen-mockups\legacy")
+# Design-tool folders, only needed to rebuild the theme art. Override with environment variables.
+ART_DIR = Path(os.environ.get("BALSADA_ART_DIR") or Path.home() / "Downloads" / "Codex")
+MOCKS = ART_DIR / 'Balsada-50-mockups'
+SHALLOW_LEGACY = ART_DIR / 'Balsada-banner-screen-mockups' / 'legacy'
 INDEX = ROOT / ".impeccable" / "mocks" / "codex-review" / "order.txt"
 OUT_DIR = ROOT / "src" / "theme-art" / "plates"
 CSS = ROOT / "src" / "theme-art" / "mockup-plates.css"

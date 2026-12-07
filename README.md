@@ -23,29 +23,43 @@ Free and open source. Built with Electron, React and FastAPI.
 ## What you need
 - **Windows 10 or 11**
 - **[Node.js](https://nodejs.org) 20 or newer** and **[Python](https://www.python.org) 3.11 or newer** (tick "Add Python to PATH" when installing)
-- **About 12 GB free disk space** for the default model
-- **16 GB RAM recommended.** The default model needs about 10 GB of free RAM or video memory. A GPU with Vulkan support makes replies much faster, but it isn't required.
+- **About 15 GB free disk space**: 11 GB for the default model, the rest for the app's packages
+- **16 GB RAM recommended.** The default model needs about 11 GB of free RAM or video memory. A GPU with Vulkan support makes replies much faster, but it isn't required.
 
-Smaller computers can use a smaller model from Ollama or LM Studio instead. Pick it in the model drawer.
+Smaller computers can skip the default model and use a smaller one: download one in **Settings → Local models**, or use Ollama or LM Studio. Pick it in the model drawer.
 
-## Start it
-1. Download this repo (green **Code** button → **Download ZIP**, then unzip it) or `git clone` it.
-2. Double-click **`Start-Balsada.bat`**.
+## Install and start
+1. Install **Node.js** (the LTS version) from [nodejs.org](https://nodejs.org).
+2. Install **Python 3.11 or newer** from [python.org](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
+3. Download Balsada: on this page click the green **Code** button → **Download ZIP**, then right-click the ZIP → **Extract All**. Or use `git clone https://github.com/slipshadow/Balsada.git`.
+4. Open the folder and double-click **`Start-Balsada.bat`**.
 
-The first start installs the app's packages, builds the window, and downloads the default model (8.1 GB). A progress bar at the top shows the download. You can **Pause** and **Resume** it at any time, and it continues where it stopped, even after a restart.
+The first start takes a few minutes. A black window installs the app's packages and builds the app, then Balsada opens and downloads the default model (10.7 GB). A progress bar at the top shows the download. You can **Pause** and **Resume** it at any time, and it continues where it stopped, even after a restart. You can chat with Ollama, LM Studio or a cloud model while it downloads.
+
+After that, double-click `Start-Balsada.bat` whenever you want to open Balsada.
 
 Prefer a terminal?
 ```powershell
 npm install
 python -m pip install -r backend\requirements.txt
+npm run build:web
 npm start
 ```
 
+### If something goes wrong
+- **"python is not recognized"** or **"npm is not recognized"**: Python or Node.js isn't installed or isn't on PATH. Reinstall it (tick "Add python.exe to PATH" for Python), then close and reopen the folder and try again.
+- **Windows protected your PC (SmartScreen)**: click **More info → Run anyway**. The `.bat` file is plain text, so you can open it in Notepad to see what it does.
+- **The window opens but says the backend isn't running**: wait a few seconds; Balsada restarts it automatically. If it keeps failing, look in `backend\backend.log` for the error.
+- **Replies are very slow**: the default model is running on your processor. Pick a smaller model in **Settings → Local models**, or use a GPU with Vulkan support.
+- **Something else**: [open an issue](https://github.com/slipshadow/Balsada/issues) and include what you clicked, what happened, and the end of `backend\backend.log`.
+
+Balsada is in **early access** and only runs on Windows for now.
+
 ## The default model
-Balsada ships with its own IQ2_XXS quantization of **Muse Glimmer 30B**, Meta's open-weight model (Apache-2.0). It was quantized with an importance matrix so the weights the companions rely on stay sharp, and it is smaller than the public builds so it fits on more computers. It also includes Balsada's own persona add-ons (LoRAs) for Maya, Octovia and Madelynn.
+Balsada runs **Muse Glimmer 30B**, Meta's open-weight model (Apache-2.0), on your own computer through llama.cpp.
 
 On first start Balsada downloads:
-- `Muse-Glimmer-30B-IQ2_XXS.gguf` (8.1 GB) from the Balsada model repo. If that repo isn't set, Unsloth's public `UD-IQ2_XXS` build (10.7 GB) is used instead.
+- Unsloth's public `Muse-Glimmer-30B-UD-IQ2_XXS.gguf` build (10.7 GB) from Hugging Face. Balsada also has its own smaller 8.1 GB quantization and persona add-ons (LoRAs) for Maya, Octovia and Madelynn; once their model repo is published, new installs will download those instead.
 - **llama.cpp server**, the official Windows Vulkan build (39 MB), only if `llama-server.exe` isn't installed already.
 - The **persona add-ons**, if the model repo has them.
 
@@ -56,7 +70,13 @@ Every file is checked against its SHA-256 before use, and the download stops if 
 ## Privacy: what goes online
 - **First start:** model and llama.cpp downloads from Hugging Face and GitHub.
 - **Web search, only when you or your companion use it:** searches go to DuckDuckGo.
-- **Nothing else.** Chats, memories, diaries, voices and settings stay in the `data/` folder on your computer. Delete that folder to start fresh.
+- **Optional extras you turn on yourself:** cloud models, your Claude/ChatGPT/Gemini plan, and connectors such as Gmail or Discord send what they need to that service. They're off until you add a key or sign in.
+- **Everything else stays local.** Chats, memories, diaries, voices and settings stay in the `data/` folder on your computer. Delete that folder to start fresh.
+
+Full details are in [PRIVACY.md](PRIVACY.md).
+
+## Report a bug
+Balsada is in early access, so things will break. Please [open an issue](https://github.com/slipshadow/Balsada/issues) and say what you did, what you expected, and what happened. Don't paste private chats.
 
 ## Optional upgrades (all local)
 - **Better speech recognition:** `pip install faster-whisper`
